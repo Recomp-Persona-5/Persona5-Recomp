@@ -3,7 +3,8 @@
  * F11 switches between window and full screen.
  *
  * The page is drawn by GDI into a bitmap when something on it changes, copied to a texture and laid over the frame
- * by one triangle, which also darkens the game around it. While it is open the game gets no input (menu_filter). */
+ * by one triangle, which also darkens the game around it. While it is open the game gets no input (menu_filter).
+ * A new trophy (trophies.cpp) is shown the same way, in the corner and without the darkening. */
 #ifdef _WIN32
 #include <windows.h>
 #include <d3d12.h>
@@ -15,6 +16,7 @@
 #include "rsx_draw_engine.h"
 #include "port_extension.h"
 #include "menu.h"
+#include "trophies.h"
 
 extern "C" {
 struct CellPadHostPort { uint16_t* buttons; uint8_t *lx, *ly, *rx, *ry, *l2, *r2; };
@@ -53,7 +55,7 @@ static const Setting kSet[] = {
     { "P5_OVERLAY", L"Compteur de FPS et pipelines", L"FPS and pipeline counter", 0, 2, ON_OFF, NOW_HUD },
     { "P5_AUTOBOOT", L"Logos et intro au démarrage", L"Logos and intro at start", 1, 2, { { "0", L"Oui", L"On" }, { "1", L"Non", L"Off" } }, NEXT_START },
 };
-enum { N_SET = sizeof kSet / sizeof *kSet, ROW_RESUME = N_SET, ROW_QUIT, N_ROW };
+enum { N_SET = sizeof kSet / sizeof *kSet, ROW_TROPHIES = N_SET, ROW_RESUME, ROW_QUIT, N_ROW };
 static int s_val[N_SET];        /* -1: a value of the player's own, kept until it is changed here */
 static int s_changed[N_SET];    /* NEXT_START settings changed since the start */
 
@@ -120,6 +122,9 @@ static void change(int i, int by)
 
 static SRWLOCK s_lock = SRWLOCK_INIT;
 static int s_open, s_row, s_dirty, s_quit_asked;
+static int s_list, s_top;          /* the trophies are shown instead of the settings, from this one */
+enum { LIST_ROWS = 9 };
+static const P5Trophy* s_tr; static int s_tr_n, s_tr_got;
 static volatile int s_quit;
 
 enum Act { UP = 1, DOWN = 2, LEFT = 4, RIGHT = 8, OK = 16, BACK = 32, TOGGLE = 64 };
@@ -127,8 +132,15 @@ static void act(unsigned a)
 {
     if (!a) return;
     s_dirty = 1;
-    if (a & TOGGLE) { s_open = !s_open; s_quit_asked = 0; }
+    if (a & TOGGLE) { s_open = !s_open; s_quit_asked = 0; s_list = 0; }
     if (!s_open) return;
+    if (s_list) {
+        if (a & (BACK | OK)) { s_list = 0; return; }
+        s_top += (a & UP ? -1 : 0) + (a & DOWN ? 1 : 0) + (a & LEFT ? -LIST_ROWS : 0) + (a & RIGHT ? LIST_ROWS : 0);
+        if (s_top > s_tr_n - LIST_ROWS) s_top = s_tr_n - LIST_ROWS;
+        if (s_top < 0) s_top = 0;
+        return;
+    }
     if (a & BACK) { s_open = 0; return; }
     if (a & UP) { s_row = (s_row + N_ROW - 1) % N_ROW; s_quit_asked = 0; }
     if (a & DOWN) { s_row = (s_row + 1) % N_ROW; s_quit_asked = 0; }
@@ -137,6 +149,7 @@ static void act(unsigned a)
         else if (a & (RIGHT | OK)) change(s_row, 1);
     } else if (a & OK) {
         if (s_row == ROW_RESUME) s_open = 0;
+        else if (s_row == ROW_TROPHIES) { s_list = 1; s_top = 0; }
         else if (s_quit_asked) { s_quit = 1; s_open = 0; }
         else s_quit_asked = 1;
     }
@@ -243,13 +256,19 @@ static void menu_keys(void)
 
 /* ---- the page ---- */
 
-enum { PAGE_W = 640, PAGE_H = 524, MAX_SCALE = 3 };
+enum { PAGE_W = 640, PAGE_H = 558, NOTE_W = 430, NOTE_H = 78, MAX_SCALE = 3 };
 static HDC s_dc;
 static uint32_t* s_bits;
 static HFONT s_font[3];
 static int s_font_k;            /* the scale the fonts are for, in 1/720 of the height */
 
-static void paint(int k)
+static COLORREF grade_colour(char g)
+{
+    return g == 'P' ? RGB(170, 200, 235) : g == 'G' ? RGB(235, 190, 60) : g == 'S' ? RGB(190, 190, 195) : RGB(190, 120, 70);
+}
+
+/* The page, or with `note` the notice of a new trophy, at the top left of the bitmap. */
+static void paint(int k, const P5Trophy* note)
 {
     auto px = [k](int v) { return MulDiv(v, k, 720); };
     if (!s_dc) {
@@ -289,13 +308,42 @@ static void paint(int k)
         DrawTextW(s_dc, t, -1, &r, how | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
     };
     const COLORREF white = RGB(255, 255, 255), grey = RGB(170, 170, 170), red = RGB(216, 16, 28);
+    if (note) {
+        box(0, 0, NOTE_W, NOTE_H, RGB(20, 20, 20));
+        box(0, 0, 8, NOTE_H, red);
+        box(24, 21, 60, 57, grade_colour(note->grade));
+        say(2, grey, 76, 6, NOTE_W - 14, 28, DT_LEFT,
+            note->grade == 'P' ? T(L"Trophée de platine", L"Platinum trophy") : note->grade == 'G' ? T(L"Trophée d'or", L"Gold trophy") :
+            note->grade == 'S' ? T(L"Trophée d'argent", L"Silver trophy") : T(L"Trophée de bronze", L"Bronze trophy"));
+        say(1, white, 76, 26, NOTE_W - 14, 50, DT_LEFT, note->name);
+        say(2, grey, 76, 50, NOTE_W - 14, 72, DT_LEFT, note->detail);
+        GdiFlush();
+        return;
+    }
     const int L = 28, R = PAGE_W - 28, H = 34;
     box(0, 0, PAGE_W, PAGE_H, RGB(20, 20, 20));
     box(0, 0, PAGE_W, 54, red);
-    say(0, white, L, 0, R, 54, DT_LEFT, T(L"Réglages", L"Settings"));
+    say(0, white, L, 0, R, 54, DT_LEFT, s_list ? T(L"Trophées", L"Trophies") : T(L"Réglages", L"Settings"));
+    wchar_t count[32];
+    _snwprintf(count, 31, L"%d / %d", s_tr_got, s_tr_n);
+    count[31] = 0;
+    if (s_list) {
+        say(1, white, L, 0, R, 54, DT_RIGHT, count);
+        if (!s_tr_n) say(1, white, L, 70, R, 104, DT_LEFT, T(L"Le jeu n'a pas encore chargé ses trophées.", L"The game has not loaded its trophies yet."));
+        for (int i = s_top, y = 62; i < s_tr_n && i < s_top + LIST_ROWS; i++, y += 50) {
+            const P5Trophy& t = s_tr[i];
+            const bool secret = t.hidden && !t.unlocked;
+            box(L, y + 9, L + 30, y + 39, t.unlocked ? grade_colour(t.grade) : RGB(62, 62, 62));
+            say(1, t.unlocked ? white : grey, L + 46, y, R, y + 27, DT_LEFT, secret ? T(L"Trophée caché", L"Hidden trophy") : t.name);
+            say(2, grey, L + 46, y + 25, R, y + 46, DT_LEFT, secret ? T(L"Continuez l'histoire.", L"Keep playing.") : t.detail);
+        }
+        say(2, grey, L, PAGE_H - 36, R, PAGE_H - 10, DT_LEFT, T(L"Flèches : défiler     Rond, Échap ou Entrée : retour", L"Arrows: scroll     Circle, Esc or Enter: back"));
+        GdiFlush();
+        return;
+    }
     int y = 64;
     for (int i = 0; i < N_ROW; i++, y += H) {
-        if (i == ROW_RESUME) y += 6;
+        if (i == ROW_TROPHIES) y += 6;
         const bool sel = i == s_row;
         if (sel) box(12, y, PAGE_W - 12, y + H, RGB(62, 62, 62));
         if (sel) box(12, y, 16, y + H, red);
@@ -311,22 +359,24 @@ static void paint(int k)
             say(1, sel ? white : grey, 360, y, R, y + H, DT_RIGHT, v);
         } else
             say(1, white, L, y, R, y + H, DT_LEFT,
+                i == ROW_TROPHIES ? T(L"Trophées", L"Trophies") :
                 i == ROW_RESUME ? T(L"Reprendre", L"Resume") :
                 s_quit_asked ? T(L"Quitter sans sauvegarder ? Validez encore une fois.", L"Quit without saving? Confirm once more.") :
                                T(L"Quitter le jeu", L"Quit the game"));
     }
-    wchar_t note[160];
+    if (s_tr_n) say(1, s_row == ROW_TROPHIES ? white : grey, 360, 70 + N_SET * H, R, 70 + N_SET * H + H, DT_RIGHT, count);
+    wchar_t line[160];
     const char* pad = cellPad_host_name();
     if (s_row < N_SET && kSet[s_row].effect == NEXT_START)
-        _snwprintf(note, 159, L"%ls", s_changed[s_row] ? T(L"Enregistré. Prend effet au prochain lancement.", L"Saved. Takes effect the next time you start the game.")
+        _snwprintf(line, 159, L"%ls", s_changed[s_row] ? T(L"Enregistré. Prend effet au prochain lancement.", L"Saved. Takes effect the next time you start the game.")
                                                        : T(L"Prend effet au prochain lancement.", L"Takes effect the next time you start the game."));
     else if (*pad) {
         wchar_t w[64] = L"";
         MultiByteToWideChar(CP_UTF8, 0, pad, -1, w, 63);
-        _snwprintf(note, 159, T(L"Manette : %ls", L"Controller: %ls"), w);
-    } else _snwprintf(note, 159, L"%ls", T(L"Aucune manette détectée : clavier", L"No controller found: keyboard"));
-    note[159] = 0;
-    say(2, white, L, PAGE_H - 62, R, PAGE_H - 36, DT_LEFT, note);
+        _snwprintf(line, 159, T(L"Manette : %ls", L"Controller: %ls"), w);
+    } else _snwprintf(line, 159, L"%ls", T(L"Aucune manette détectée : clavier", L"No controller found: keyboard"));
+    line[159] = 0;
+    say(2, white, L, PAGE_H - 62, R, PAGE_H - 36, DT_LEFT, line);
     say(2, grey, L, PAGE_H - 36, R, PAGE_H - 10, DT_LEFT,
         T(L"F1, M ou L3 + R3 : fermer     Flèches : choisir et changer     F11 : plein écran",
           L"F1, M or L3 + R3: close     Arrows: choose and change     F11: full screen"));
@@ -336,12 +386,12 @@ static void paint(int k)
 /* ---- Direct3D ---- */
 
 static const char kShader[] =
-    "cbuffer C : register(b0) { float4 page; };\n"
+    "cbuffer C : register(b0) { float4 page; float dim; };\n"
     "Texture2D<float4> t : register(t0);\n"
     "float4 vs(uint i : SV_VertexID) : SV_Position { return float4(i == 1 ? 3 : -1, i == 2 ? -3 : 1, 0, 1); }\n"
     "float4 ps(float4 p : SV_Position) : SV_Target {\n"
     "  float2 q = p.xy - page.xy;\n"
-    "  if (q.x < 0 || q.y < 0 || q.x >= page.z || q.y >= page.w) return float4(0, 0, 0, 0.55);\n"
+    "  if (q.x < 0 || q.y < 0 || q.x >= page.z || q.y >= page.w) return float4(0, 0, 0, dim);\n"
     "  return float4(t.Load(int3(q, 0)).rgb, 1); }\n";
 
 enum { RING = 4 };
@@ -390,7 +440,7 @@ static bool make_objects(ID3D12Device* dev, DXGI_FORMAT fmt)
         D3D12_DESCRIPTOR_RANGE range = { D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 1, 0, 0, 0 };
         D3D12_ROOT_PARAMETER rp[2] = {};
         rp[0].ParameterType = D3D12_ROOT_PARAMETER_TYPE_32BIT_CONSTANTS;
-        rp[0].Constants.Num32BitValues = 4;
+        rp[0].Constants.Num32BitValues = 5;
         rp[1].ParameterType = D3D12_ROOT_PARAMETER_TYPE_DESCRIPTOR_TABLE;
         rp[1].DescriptorTable.NumDescriptorRanges = 1; rp[1].DescriptorTable.pDescriptorRanges = &range;
         D3D12_ROOT_SIGNATURE_DESC rs = { 2, rp, 0, NULL, D3D12_ROOT_SIGNATURE_FLAG_NONE };
@@ -443,13 +493,22 @@ void p5_menu_draw(const rsx_overlay_frame* f)
     AcquireSRWLockExclusive(&s_lock);
     menu_keys();
     static int failed, last_k, ring; static char last_pad[64];
-    if (!s_open || failed || f->api != RSX_OVERLAY_D3D12) { ReleaseSRWLockExclusive(&s_lock); return; }
+    static unsigned last_note, last_rev = ~0u;
+    P5Trophy tr;
+    const unsigned note = s_open || failed ? 0 : p5_trophy_notice(&tr);
+    if ((!s_open && !note) || failed || f->api != RSX_OVERLAY_D3D12) { ReleaseSRWLockExclusive(&s_lock); return; }
     int k = (int)f->height < (int)f->width * 9 / 16 ? (int)f->height : (int)f->width * 9 / 16;
     if (k > 720 * MAX_SCALE) k = 720 * MAX_SCALE;
     if (k < 240) k = 240;
     const char* pad = cellPad_host_name();
-    const bool repaint = s_dirty || k != last_k || strncmp(pad, last_pad, sizeof last_pad - 1);
-    if (repaint) { paint(k); s_dirty = 0; last_k = k; snprintf(last_pad, sizeof last_pad, "%s", pad); }
+    if (s_open && (last_rev != p5_trophies_rev() || !s_tr_n)) {
+        last_rev = p5_trophies_rev();
+        const int had = s_tr_n;
+        s_tr_n = p5_trophies(&s_tr, &s_tr_got);
+        if (s_tr_n || had) s_dirty = 1;
+    }
+    const bool repaint = s_dirty || note != last_note || k != last_k || strncmp(pad, last_pad, sizeof last_pad - 1);
+    if (repaint) { paint(k, note ? &tr : NULL); s_dirty = 0; last_k = k; last_note = note; snprintf(last_pad, sizeof last_pad, "%s", pad); }
     ReleaseSRWLockExclusive(&s_lock);
 
     if (!s_bits || !make_objects((ID3D12Device*)f->device, (DXGI_FORMAT)f->format)) {
@@ -458,7 +517,7 @@ void p5_menu_draw(const rsx_overlay_frame* f)
         return;
     }
     ID3D12GraphicsCommandList* l = (ID3D12GraphicsCommandList*)f->list;
-    const int w = MulDiv(PAGE_W, k, 720), h = MulDiv(PAGE_H, k, 720);
+    const int w = MulDiv(note ? NOTE_W : PAGE_W, k, 720), h = MulDiv(note ? NOTE_H : PAGE_H, k, 720), edge = MulDiv(24, k, 720);
     if (repaint) {
         ring = (ring + 1) % RING;
         for (int y = 0; y < h; y++) memcpy(s_up_at[ring] + (size_t)y * s_pitch, s_bits + (size_t)y * PAGE_W * MAX_SCALE, (size_t)w * 4);
@@ -474,14 +533,15 @@ void p5_menu_draw(const rsx_overlay_frame* f)
     D3D12_CPU_DESCRIPTOR_HANDLE rt; rt.ptr = (SIZE_T)f->target;
     const D3D12_VIEWPORT vp = { 0, 0, (float)f->width, (float)f->height, 0, 1 };
     const D3D12_RECT sc = { 0, 0, (LONG)f->width, (LONG)f->height };
-    const float page[4] = { (float)(((int)f->width - w) / 2), (float)(((int)f->height - h) / 2), (float)w, (float)h };
+    const float page[5] = { (float)(note ? (int)f->width - w - edge : ((int)f->width - w) / 2), (float)(note ? edge : ((int)f->height - h) / 2),
+                            (float)w, (float)h, note ? 0.f : 0.55f };
     l->OMSetRenderTargets(1, &rt, FALSE, NULL);
     l->RSSetViewports(1, &vp);
     l->RSSetScissorRects(1, &sc);
     l->SetGraphicsRootSignature(s_root);
     l->SetPipelineState(s_pso);
     l->SetDescriptorHeaps(1, &s_heap);
-    l->SetGraphicsRoot32BitConstants(0, 4, page, 0);
+    l->SetGraphicsRoot32BitConstants(0, 5, page, 0);
     l->SetGraphicsRootDescriptorTable(1, s_heap->GetGPUDescriptorHandleForHeapStart());
     l->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     l->DrawInstanced(3, 1, 0, 0);

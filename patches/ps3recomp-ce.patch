@@ -1009,7 +1009,7 @@ index 1c3d4c56..74c4abc6 100644
  }
  
 diff --git a/libs/system/cellSaveData.c b/libs/system/cellSaveData.c
-index 9bc62f82..3967fe68 100644
+index 9bc62f82..dff1c87b 100644
 --- a/libs/system/cellSaveData.c
 +++ b/libs/system/cellSaveData.c
 @@ -12,6 +12,7 @@
@@ -1020,7 +1020,25 @@ index 9bc62f82..3967fe68 100644
  #include <stdio.h>
  #include <string.h>
  #include <stdlib.h>
-@@ -1503,6 +1504,52 @@ s32 cellSaveDataFixedLoad2(u32 version, CellSaveDataSetList* setList,
+@@ -1081,6 +1082,9 @@ static void read_param_sfo(const char* save_path, CellSaveDataSystemFileParam* p
+ static volatile int s_savedata_busy;
+ int ps3_savedata_busy(void) { return __atomic_load_n(&s_savedata_busy, __ATOMIC_ACQUIRE); }
+ 
++/* A save was read by the game: for a port that wants to know. */
++void (*g_savedata_loaded)(void);
++
+ static s32 savedata_execute_run(const char* dirName, int is_save,
+                                 CellSaveDataSetBuf* setBuf,
+                                 CellSaveDataStatCallback funcStat,
+@@ -1095,6 +1099,7 @@ static s32 savedata_execute(const char* dirName, int is_save,
+ {
+     __atomic_add_fetch(&s_savedata_busy, 1, __ATOMIC_ACQ_REL);
+     const s32 r = savedata_execute_run(dirName, is_save, setBuf, funcStat, funcFile, userdata);
++    if (!is_save && r == CELL_OK && g_savedata_loaded) g_savedata_loaded();
+     __atomic_sub_fetch(&s_savedata_busy, 1, __ATOMIC_ACQ_REL);
+     return r;
+ }
+@@ -1503,6 +1508,52 @@ s32 cellSaveDataFixedLoad2(u32 version, CellSaveDataSetList* setList,
      return savedata_fixed(0, setList, setBuf, funcFixed, funcStat, funcFile, userdata);
  }
  

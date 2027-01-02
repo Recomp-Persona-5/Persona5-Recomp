@@ -14,13 +14,13 @@
     "program": ["Persona5Recomp-Launcher.exe"],
     "args": ["--prepare", "--game={input:game}", "--data", "{data}"],
     "label": "Building the game from your disc",
-    "done": ["{data}/jeu/Persona5Recomp.exe", "{data}/jeu/LANCER.bat", "{data}/jeu/version-0.1.0-beta.8.txt"]
+    "done": ["{data}/jeu/Persona5Recomp.exe", "{data}/jeu/LANCER.bat", "{data}/jeu/version-0.1.0-beta.9.txt"]
   },
   "start": {
     "program": ["Persona5Recomp-Launcher.exe"],
     "args": ["--play", "--data", "{data}"]
   },
-  "saves": ["{data}/jeu/hdd0/home"],
+  "saves": ["{data}/jeu/hdd0/home", "{data}/jeu/gamedata/trophies"],
   "config": [{ "format": "ini", "file": [{ "path": "{data}/jeu/REGLAGES.txt" }] }],
   "settings": [
     {
@@ -49,5 +49,55 @@
       ],
       "defaults": { "RSX_DISPLAY": "windowed" }
     }
+  ],
+  "achievements": [
+    {"id": 1, "title": "First Crown", "description": "Complete the first Palace", "points": 10, "type": "progression", "event": "trophy_1", "icon": "castle"},
+    {"id": 2, "title": "Art Critic", "description": "Complete the second Palace", "points": 10, "type": "progression", "event": "trophy_2", "icon": "gem"},
+    {"id": 3, "title": "Account Closed", "description": "Complete the third Palace", "points": 10, "type": "progression", "event": "trophy_3", "icon": "coins"},
+    {"id": 4, "title": "Buried Truth", "description": "Complete the fourth Palace", "points": 10, "type": "progression", "event": "trophy_4", "icon": "mountain"},
+    {"id": 5, "title": "Grounded", "description": "Complete the fifth Palace", "points": 10, "type": "progression", "event": "trophy_5", "icon": "rocket"},
+    {"id": 6, "title": "House Loses", "description": "Complete the sixth Palace", "points": 10, "type": "progression", "event": "trophy_6", "icon": "dice"},
+    {"id": 7, "title": "Man Overboard", "description": "Complete the seventh Palace", "points": 10, "type": "progression", "event": "trophy_7", "icon": "anchor"},
+    {"id": 8, "title": "End of the Line", "description": "Reach the end of Mementos", "points": 10, "type": "progression", "event": "trophy_8", "icon": "steps"},
+    {"id": 9, "title": "Hearts Returned", "description": "See the ending", "points": 50, "type": "win", "event": "trophy_9", "icon": "crown"},
+    {"id": 10, "title": "We Need a Name", "description": "Form the Phantom Thieves", "points": 10, "type": "progression", "event": "trophy_10", "icon": "together"},
+    {"id": 11, "title": "Regular Customer", "description": "Fuse 50 Personas", "points": 10, "event": "trophy_11", "icon": "magic"},
+    {"id": 12, "title": "Two Become One", "description": "Fuse a Persona with the guillotine", "points": 5, "event": "trophy_12", "icon": "sword"},
+    {"id": 13, "title": "All Ears", "description": "Hear 250 of the navigator's lines", "points": 25, "type": "missable", "event": "trophy_13", "icon": "music"},
+    {"id": 14, "title": "Four Digits", "description": "Deal more than 999 damage with one attack", "points": 10, "event": "trophy_14", "icon": "bolt"},
+    {"id": 15, "title": "Everyone In", "description": "Use 50 All-out Attacks", "points": 10, "event": "trophy_15", "icon": "swords"},
+    {"id": 16, "title": "Sore Spot", "description": "Hit enemy weaknesses 100 times", "points": 10, "event": "trophy_16", "icon": "target"},
+    {"id": 17, "title": "Living Treasure", "description": "Capture a Treasure Demon", "points": 5, "event": "trophy_17", "icon": "gem:gold"},
+    {"id": 18, "title": "Double Trouble", "description": "Defeat the twin wardens", "points": 50, "event": "trophy_18", "icon": "skull"},
+    {"id": 19, "title": "More Than Friends", "description": "Begin a romance", "points": 5, "event": "trophy_19", "icon": "heart"},
+    {"id": 20, "title": "The First Mask", "description": "Obtain the Persona Arsene", "points": 5, "event": "trophy_20", "icon": "flame"},
+    {"id": 21, "title": "Full Gallery", "description": "Complete the Persona Compendium", "points": 25, "event": "trophy_21", "icon": "book"},
+    {"id": 22, "title": "Top of the Class", "description": "Come first in an exam", "points": 10, "type": "missable", "event": "trophy_22", "icon": "medal"},
+    {"id": 23, "title": "Bond Sealed", "description": "Reach the highest rank with one Confidant", "points": 10, "event": "trophy_23", "icon": "star"},
+    {"id": 24, "title": "Everyone's Friend", "description": "Reach the highest rank with every Confidant", "points": 50, "type": "missable", "event": "trophy_24", "icon": "together:gold"},
+    {"id": 25, "title": "Pass It On", "description": "Use Baton Pass three times in one turn", "points": 10, "event": "trophy_25", "icon": "fast"},
+    {"id": 26, "title": "Smooth Talker", "description": "Recruit a Persona by negotiating", "points": 5, "event": "trophy_26", "icon": "sparkles"},
+    {"id": 27, "title": "Silver Tongue", "description": "Recruit 30 Personas by negotiating", "points": 10, "event": "trophy_27", "icon": "sparkles:purple"},
+    {"id": 28, "title": "From the Shadows", "description": "Ambush enemies 50 times", "points": 10, "event": "trophy_28", "icon": "secret"},
+    {"id": 29, "title": "Not Today", "description": "Defeat the Reaper", "points": 25, "event": "trophy_29", "icon": "ghost"},
+    {"id": 30, "title": "Thirsty", "description": "Buy every drink sold in vending machines", "points": 10, "event": "trophy_30", "icon": "gift"},
+    {"id": 31, "title": "Well Rounded", "description": "Raise every social stat to its maximum", "points": 10, "event": "trophy_31", "icon": "award"},
+    {"id": 32, "title": "A Crowd of Masks", "description": "Fuse a Persona with the group guillotine", "points": 5, "event": "trophy_32", "icon": "swords:red"},
+    {"id": 33, "title": "Stronger by Sacrifice", "description": "Strengthen a Persona with the gallows", "points": 5, "event": "trophy_33", "icon": "shield"},
+    {"id": 34, "title": "High Voltage", "description": "Turn a Persona into an item with the electric chair", "points": 5, "event": "trophy_34", "icon": "bolt:blue"},
+    {"id": 35, "title": "Quiet Time", "description": "Teach a Persona a skill through lockdown", "points": 5, "event": "trophy_35", "icon": "unlock"},
+    {"id": 36, "title": "Hostage Situation", "description": "Free a teammate held hostage by negotiating", "points": 5, "event": "trophy_36", "icon": "shield:blue"},
+    {"id": 37, "title": "One Magazine", "description": "Defeat three or more enemies with one round of gunfire", "points": 10, "event": "trophy_37", "icon": "crosshair"},
+    {"id": 38, "title": "Small Jobs", "description": "Complete 5 requests", "points": 5, "event": "trophy_38", "icon": "done"},
+    {"id": 39, "title": "No Request Too Small", "description": "Complete every request", "points": 25, "type": "missable", "event": "trophy_39", "icon": "done:gold"},
+    {"id": 40, "title": "Out on the Town", "description": "Unlock every place to hang out", "points": 10, "event": "trophy_40", "icon": "map"},
+    {"id": 41, "title": "The Big One", "description": "Catch the guardian of the fishing pond", "points": 10, "event": "trophy_41", "icon": "fish"},
+    {"id": 42, "title": "Nothing Left Behind", "description": "Take 150 items from objects in Palaces", "points": 10, "event": "trophy_42", "icon": "key"},
+    {"id": 43, "title": "Made to Measure", "description": "Customize a gun", "points": 5, "event": "trophy_43", "icon": "build"},
+    {"id": 44, "title": "Full Toolbox", "description": "Make every kind of infiltration tool", "points": 10, "event": "trophy_44", "icon": "build:gold"},
+    {"id": 45, "title": "Shelf Emptied", "description": "Read every book", "points": 10, "event": "trophy_45", "icon": "book:blue"},
+    {"id": 46, "title": "Rebel's Answer", "description": "Create the Persona Satanael", "points": 25, "event": "trophy_46", "icon": "flame:purple"},
+    {"id": 47, "title": "High Score", "description": "Finish every video game", "points": 10, "event": "trophy_47", "icon": "controller"},
+    {"id": 48, "title": "Out of the Park", "description": "Hit a home run at the batting cages", "points": 10, "event": "trophy_48", "icon": "trophy"}
   ]
 }

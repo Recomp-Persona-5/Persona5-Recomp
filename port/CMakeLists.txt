@@ -185,6 +185,7 @@ add_executable(${PROJECT_NAME}
     rig.c
     overlay.cpp
     menu.cpp
+    trophies.cpp
     shaders.cpp
     autoboot.c
     cadence.cpp
@@ -217,6 +218,9 @@ if(SPU_SOURCES)
         set_source_files_properties(${SPU_SOURCES} PROPERTIES COMPILE_OPTIONS "-O2;-mavx2;-mfma")
     endif()
 endif()
+
+# Its own include directory, for the same reason as the SPU sources above.
+set_source_files_properties(trophies.cpp PROPERTIES INCLUDE_DIRECTORIES "${PS3RECOMP_DIR}/libs/network")
 
 # app.rc carries the icon, the version block and the manifest, and needs a
 # resource compiler. Listing it as a source on a host that has none is not a
