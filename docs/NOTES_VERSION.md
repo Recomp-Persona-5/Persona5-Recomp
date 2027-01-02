@@ -1,4 +1,4 @@
-Eighth beta: a much faster start on slow disks, and an FPS report to share. Unzip it, then run **Install** again with the same ISO.
+Ninth beta: trophies, and a first launcher for Linux and Steam Deck. Unzip it, then run **Install** again with the same ISO.
 
 **You need your own European disc (`BLES02247`)**, as a decrypted ISO: no game file is included, the game is compiled on your PC.
 
@@ -8,14 +8,11 @@ Eighth beta: a much faster start on slow disks, and an FPS report to share. Unzi
 
 **Updating without starting over**: move the `travail` folder of the old version into the new one, next to the launcher, before you click **Install**. Your saves are in it: copy them first.
 
-**Fixed**
-- Beta 7 opened every prepared shader at each cold start. On a laptop with an external disk, the title screen came after 99 seconds; it now comes after 24.
-
 **New**
-- `RAPPORT_FPS.bat`, in `travail\jeu`, sums up your last session: your PC and its FPS, ready to paste. Nothing is sent by itself. [FPS by PC](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/FPS.md)
-- A clear [legal notice](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/LEGAL.md), and links to the official stores.
+- Trophies: a notice when you earn one, and the whole list in the F1 menu. From RecompLauncher they count as achievements too.
+- `LANCER.sh`, an experimental launcher for Linux and Steam Deck. The install still needs a Windows PC once: [Platforms](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/PLATFORMS.md).
 
-**Tried**: the start, the main menu, F1 and M, on a laptop. The full install from the disc has not been run again with this version.
+**Tried**: the trophy list, the notice and the messages to RecompLauncher, outside the game, and `LANCER.sh` with Wine and a stand-in for the game. Not tried yet: a trophy earned while playing, a real Steam Deck, the full install from the disc with this version.
 
 **Known issues**: slight slowdown at the end of a fight, battle scenery that moves slightly. Not every pad has been tried: if yours misbehaves, open an issue with its name, shown at the bottom of the F1 menu. Nobody has finished the game yet: keep several saves.
 
@@ -23,7 +20,7 @@ Eighth beta: a much faster start on slow disks, and an FPS report to share. Unzi
 
 **Français**
 
-Huitième bêta : démarrage bien plus rapide sur les disques lents, et un rapport de FPS à partager. Décompressez-la, puis relancez **Installer** avec le même ISO.
+Neuvième bêta : les trophées, et un premier lanceur pour Linux et Steam Deck. Décompressez-la, puis relancez **Installer** avec le même ISO.
 
 **Votre propre disque européen (`BLES02247`) est nécessaire**, en ISO déchiffrée : aucun fichier du jeu n'est fourni, le jeu est compilé sur votre PC.
 
@@ -33,13 +30,10 @@ Huitième bêta : démarrage bien plus rapide sur les disques lents, et un rappo
 
 **Mise à jour sans tout refaire** : déplacez le dossier `travail` de l'ancienne version dans la nouvelle, à côté du lanceur, avant de cliquer sur **Installer**. Vos sauvegardes sont dedans : copiez-les avant.
 
-**Corrigé**
-- La bêta 7 ouvrait chaque shader préparé à chaque démarrage à froid. Sur un portable avec un disque externe, l'écran titre arrivait après 99 secondes ; il arrive maintenant après 24.
-
 **Nouveau**
-- `RAPPORT_FPS.bat`, dans `travail\jeu`, résume votre dernière partie : votre PC et ses FPS, prêts à coller. Rien n'est envoyé tout seul. [FPS selon le PC](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/FPS.md#français)
-- Des [mentions légales](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/LEGAL.md#français) claires, et les liens des boutiques officielles.
+- Les trophées : une notification quand vous en obtenez un, et la liste complète dans le menu F1. Depuis RecompLauncher, ils comptent aussi comme succès.
+- `LANCER.sh`, un lanceur expérimental pour Linux et Steam Deck. L'installation demande encore un PC Windows, une fois : [Plateformes](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/PLATFORMS.md#français).
 
-**Essayé** : le démarrage, le menu principal, F1 et M, sur un portable. L'installation complète depuis le disque n'a pas été refaite avec cette version.
+**Essayé** : la liste des trophées, la notification et les messages à RecompLauncher, hors du jeu, et `LANCER.sh` avec Wine et un faux jeu. Pas encore essayé : un trophée obtenu en jouant, un vrai Steam Deck, l'installation complète depuis le disque avec cette version.
 
 **Problèmes connus** : léger ralentissement à la fin d'un combat, décor des combats qui bouge légèrement. Les manettes n'ont pas toutes été essayées : si la vôtre pose problème, ouvrez une issue avec son nom, affiché en bas du menu F1. Personne n'a encore fini le jeu : gardez plusieurs sauvegardes.
