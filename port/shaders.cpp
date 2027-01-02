@@ -9,6 +9,7 @@
 #include <condition_variable>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <deque>
 #include <mutex>
@@ -17,6 +18,7 @@
 #include <unordered_set>
 #include <vector>
 #include "rsx_draw_engine.h"
+extern "C" void rsx_dxbc_cache_index(const char* dir);
 
 namespace {
 using Bytes = std::vector<uint8_t>;
@@ -227,6 +229,7 @@ int p5_prepare_shaders(const char* cpk, const char* elf)
     more.notify_all();
     for (auto& t : pool) t.join();
     printf("shaders: %d programs, %d compiled, %d already there or the same, %d failed\n", (int)seen.size(), (int)compiled, (int)kept, (int)failed);
+    if (const char* dir = getenv("PS3RECOMP_DXBC_CACHE")) if (*dir) rsx_dxbc_cache_index(dir);
     return compiled + kept ? 0 : 1;
 }
 #endif

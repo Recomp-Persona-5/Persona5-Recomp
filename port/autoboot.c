@@ -71,7 +71,8 @@ unsigned p5_autoboot_buttons(void)
         const unsigned d = g_rsx_frame_draws;
         if (d != last_draws && (d > last_draws + 1 || last_draws > d + 1)) { fprintf(stderr, "[autoboot] t=%.2f frame %u: %u draws, %.0f jobs\n", t, f, d, jobs); last_draws = d; }
         { rsx_warmup_state ws; const int warming = rsx_warmup_progress(&ws) && ws.running;
-          if (at > 1e8 && d >= 16 && t > 1.0 && !warming) at = t + 0.8; }   /* the first screen with the question on it */
+          /* a slow disk may hold the warm-up for minutes: after 8 s with nothing built, go on without it */
+          if (at > 1e8 && d >= 16 && t > 1.0 && (!warming || (t > 8.0 && !ws.built))) at = t + 0.8; }   /* the first screen with the question on it */
         busy = jobs > 100.0 ? busy + 1 : 0;
         f0 = f; j0 = g_jq_jobs;
         if (busy >= 5) { title = t; g_p5_title = 1; fprintf(stderr, "[autoboot] title scene reached at t=%.1f s\n", t); return 0; }

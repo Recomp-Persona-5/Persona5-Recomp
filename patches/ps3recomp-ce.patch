@@ -1226,7 +1226,7 @@ index 369554cb..8f7f48e2 100644
  
  void rsx_capture_present(u32 frame, double mean,
 diff --git a/libs/video/rsx_d3d12_engine.c b/libs/video/rsx_d3d12_engine.c
-index 0910d7e3..ed92506b 100644
+index 0910d7e3..597087c6 100644
 --- a/libs/video/rsx_d3d12_engine.c
 +++ b/libs/video/rsx_d3d12_engine.c
 @@ -50,6 +50,7 @@
@@ -1297,7 +1297,163 @@ index 0910d7e3..ed92506b 100644
  
  static ID3D12PipelineState* eng_helper_pso(ID3DBlob* vs, ID3DBlob* ps, DXGI_FORMAT rt)
  {
-@@ -3280,6 +3295,135 @@ static void dump_shader(const char* name, const void* text, size_t n)
+@@ -2062,7 +2077,7 @@ static HRESULT eng_create_pso(const D3D12_GRAPHICS_PIPELINE_STATE_DESC* pd, ID3D
+ 
+ /* The programs the list names, by checksum: the bytecode cache's files (read
+  * on first use) and the engine's own snapshot-copy shader. */
+-typedef struct { u32 id[4]; char* path; ID3DBlob* blob; } PsoProg;
++typedef struct { u32 id[4]; char* path; ID3DBlob* blob; u64 name, mtime; u32 size; int known; } PsoProg;
+ static PsoProg* s_pso_prog;
+ static u32 s_pso_prog_n;
+ static SRWLOCK s_pso_prog_lock = SRWLOCK_INIT;
+@@ -2095,6 +2110,63 @@ static ID3DBlob* pso_program(const u32* id)
+ /* Cache files by name; pso_programs_read fills DXBC IDs on worker threads. */
+ static u32 s_pso_files;
+ 
++/* <dir>/programs.idx keeps those IDs from one run to the next, by file name,
++ * time and size: a cache of 24,000 files took 86 s to open one by one on a cold
++ * external disk. Only a file the index does not have is opened. */
++typedef struct { u64 name, mtime; u32 size, id[4], zero; } PsoIdx;
++static const char kPsoIdxMagic[8] = { 'R', 'S', 'X', 'P', 'I', 'D', 'X', 1 };
++static volatile LONG s_pso_opened;
++
++static int pso_idx_cmp(const void* a, const void* b)
++{
++    const u64 x = ((const PsoIdx*)a)->name, y = ((const PsoIdx*)b)->name;
++    return x < y ? -1 : x > y;
++}
++
++static void pso_index_load(const char* dir)
++{
++    char path[1100];
++    snprintf(path, sizeof path, "%s/programs.idx", dir);
++    FILE* f = fopen(path, "rb");
++    if (!f) return;
++    char head[8];
++    fseek(f, 0, SEEK_END);
++    const long size = ftell(f);
++    fseek(f, 0, SEEK_SET);
++    const size_t n = size > 8 ? (size_t)(size - 8) / sizeof(PsoIdx) : 0;
++    PsoIdx* ix = n ? (PsoIdx*)malloc(n * sizeof *ix) : NULL;
++    if (ix && fread(head, 1, 8, f) == 8 && !memcmp(head, kPsoIdxMagic, 8) && fread(ix, sizeof *ix, n, f) == n) {
++        qsort(ix, n, sizeof *ix, pso_idx_cmp);
++        for (u32 i = 0; i < s_pso_files; i++) {
++            PsoProg* p = &s_pso_prog[i];
++            PsoIdx key; key.name = p->name;
++            const PsoIdx* e = (const PsoIdx*)bsearch(&key, ix, n, sizeof *ix, pso_idx_cmp);
++            if (e && e->mtime == p->mtime && e->size == p->size) { memcpy(p->id, e->id, 16); p->known = 1; }
++        }
++    }
++    free(ix);
++    fclose(f);
++}
++
++static void pso_index_save(const char* dir)
++{
++    char path[1100], tmp[1100];
++    snprintf(path, sizeof path, "%s/programs.idx", dir);
++    snprintf(tmp, sizeof tmp, "%s/programs.tmp", dir);
++    FILE* f = fopen(tmp, "wb");
++    if (!f) return;
++    int ok = fwrite(kPsoIdxMagic, 1, 8, f) == 8;
++    for (u32 i = 0; ok && i < s_pso_files; i++) {
++        const PsoProg* p = &s_pso_prog[i];
++        if (!p->known) continue;
++        PsoIdx e; memset(&e, 0, sizeof e);
++        e.name = p->name; e.mtime = p->mtime; e.size = p->size; memcpy(e.id, p->id, 16);
++        ok = fwrite(&e, sizeof e, 1, f) == 1;
++    }
++    if (fclose(f)) ok = 0;
++    if (!ok || !MoveFileExA(tmp, path, MOVEFILE_REPLACE_EXISTING)) remove(tmp);
++}
++
+ static void pso_programs_scan(const char* dir)
+ {
+     char pat[1024];
+@@ -2112,10 +2184,15 @@ static void pso_programs_scan(const char* dir)
+         char path[1024];
+         snprintf(path, sizeof path, "%s/%s", dir, fd.cFileName);
+         PsoProg* p = &s_pso_prog[s_pso_prog_n++];
+-        memset(p->id, 0, sizeof p->id); p->path = _strdup(path); p->blob = NULL;
++        memset(p, 0, sizeof *p); p->path = _strdup(path);
++        p->name = 0xCBF29CE484222325ull;
++        for (const char* c = fd.cFileName; *c; c++) p->name = (p->name ^ (u8)*c) * 0x100000001B3ull;
++        p->mtime = (u64)fd.ftLastWriteTime.dwHighDateTime << 32 | fd.ftLastWriteTime.dwLowDateTime;
++        p->size = fd.nFileSizeLow;
+     }
+     if (h != INVALID_HANDLE_VALUE) FindClose(h);
+     s_pso_files = s_pso_prog_n;
++    pso_index_load(dir);
+     /* The engine's own program (eng_copy_pso_build's), compiled at start-up. */
+     u32 id[4];
+     if (!s_snap_copy_ps ||
+@@ -2125,7 +2202,7 @@ static void pso_programs_scan(const char* dir)
+     if (!np) return;
+     s_pso_prog = np;
+     PsoProg* p = &s_pso_prog[s_pso_prog_n++];
+-    memcpy(p->id, id, 16); p->path = NULL; p->blob = s_snap_copy_ps; CALL0(s_snap_copy_ps, AddRef);
++    memset(p, 0, sizeof *p); memcpy(p->id, id, 16); p->blob = s_snap_copy_ps; CALL0(s_snap_copy_ps, AddRef);
+ }
+ 
+ /* Build one listed state (and its multisampled form when the player has
+@@ -2193,19 +2270,22 @@ static void pso_programs_read(void)
+         const LONG i = InterlockedIncrement(&s_pso_read_next) - 1;
+         if (i >= (LONG)s_pso_files) break;
+         PsoProg* p = &s_pso_prog[i];
+-        if (!s_pso_quit) {
++        if (!s_pso_quit && !p->known && p->path) {
+             u8 head[20];
+             size_t got = 0;
+             FILE* f = fopen(p->path, "rb");
+             if (f) { got = fread(head, 1, sizeof head, f); fclose(f); }
+             if (got != sizeof head || !pso_dxbc_id(head, sizeof head, p->id)) { free(p->path); p->path = NULL; }
++            else p->known = 1;
++            InterlockedIncrement(&s_pso_opened);
+         }
+         if (InterlockedDecrement(&s_pso_read_left) == 0) {
+             u32 n = 0;
+             for (u32 k = 0; k < s_pso_files; k++) n += s_pso_prog[k].path != NULL;
+             LARGE_INTEGER t1, f; QueryPerformanceCounter(&t1); QueryPerformanceFrequency(&f);
+-            fprintf(stderr, "[rsx engine/d3d12] pipeline list: %u programs in the cache, read in %.1f s\n", n,
+-                    (double)(t1.QuadPart - s_pso_read_t0.QuadPart) / (double)f.QuadPart);
++            if (s_pso_opened && !s_pso_quit) pso_index_save(s_pso_dir);
++            fprintf(stderr, "[rsx engine/d3d12] pipeline list: %u programs in the cache, %ld opened, read in %.1f s\n", n,
++                    (long)s_pso_opened, (double)(t1.QuadPart - s_pso_read_t0.QuadPart) / (double)f.QuadPart);
+             SetEvent(s_pso_read_done);
+         }
+     }
+@@ -2240,6 +2320,21 @@ static DWORD WINAPI pso_prewarm_worker(LPVOID arg)
+     return 0;
+ }
+ 
++static DWORD WINAPI pso_index_worker(LPVOID arg) { (void)arg; pso_programs_read(); return 0; }
++
++/* The index of a cache just filled ahead of time, so that the first start does
++ * not open every file. For a process that runs no engine. */
++void rsx_dxbc_cache_index(const char* dir)
++{
++    HANDLE th[4];
++    DWORD n = 0;
++    snprintf(s_pso_dir, sizeof s_pso_dir, "%s", dir);
++    InitOnceExecuteOnce(&s_pso_scan_once, pso_scan, NULL, NULL);
++    while (n < 4 && (th[n] = CreateThread(NULL, 1u << 20, pso_index_worker, NULL, STACK_SIZE_PARAM_IS_A_RESERVATION, NULL)) != NULL) n++;
++    if (!n) pso_programs_read();
++    for (DWORD i = 0; i < n; i++) { WaitForSingleObject(th[i], INFINITE); CloseHandle(th[i]); }
++}
++
+ static int eng_warmup_progress(rsx_warmup_state* out)
+ {
+     const u32 n = s_pso_list_n;
+@@ -2348,7 +2443,7 @@ static void eng_pso_list_shutdown(void)
+     s_pso_nthreads = 0;
+     InitOnceInitialize(&s_pso_scan_once);
+     if (s_pso_read_done) { CloseHandle(s_pso_read_done); s_pso_read_done = NULL; }
+-    s_pso_read_next = s_pso_read_left = 0;
++    s_pso_read_next = s_pso_read_left = s_pso_opened = 0;
+     s_pso_files = 0;
+     if (s_pso_file) { fclose(s_pso_file); s_pso_file = NULL; }
+     for (u32 i = 0; s_pso_tab && i < PSO_TAB_SIZE; i++) { RELEASE(s_pso_tab[i].pso); free(s_pso_tab[i].rec); }
+@@ -3280,6 +3375,135 @@ static void dump_shader(const char* name, const void* text, size_t n)
   * compiled once however many pipeline variants reference it.
   * PS3RECOMP_DXBC_CACHE=<dir> keeps the bytecode on disk between runs. */
  static SRWLOCK s_blob_lock = SRWLOCK_INIT;
@@ -1433,7 +1589,7 @@ index 0910d7e3..ed92506b 100644
  static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
  {
      const u32 len = (u32)strlen(hlsl);
-@@ -3288,11 +3432,20 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
+@@ -3288,11 +3512,20 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
       * is 20-300 ms, and with it inside s_pipe_lock every state object the
       * walker had to build for a draw queued behind the build thread: frames
       * of 100-300 ms the first time through an area, on a machine without the
@@ -1458,7 +1614,7 @@ index 0910d7e3..ed92506b 100644
      ReleaseSRWLockExclusive(&s_blob_lock);
  
      char name[96];
-@@ -3307,8 +3460,7 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
+@@ -3307,8 +3540,7 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
      char cpath[1024] = "";
      ID3DBlob* blob = NULL;
      if (cache_dir) {
@@ -1468,7 +1624,7 @@ index 0910d7e3..ed92506b 100644
          FILE* cf = fopen(cpath, "rb");
          if (cf) {
              fseek(cf, 0, SEEK_END); long n = ftell(cf); fseek(cf, 0, SEEK_SET);
-@@ -3320,18 +3472,21 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
+@@ -3320,18 +3552,21 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
      }
      if (!blob) {
          snprintf(name, sizeof name, "%s %016llx", what, (unsigned long long)hash);
@@ -1498,7 +1654,7 @@ index 0910d7e3..ed92506b 100644
      for (u32 i = 0; i < s_blob_count; i++)
          if (s_blob[i].hash == hash) {   /* compiled by another thread meanwhile */
              ID3DBlob* b = s_blob[i].blob;
-@@ -3347,41 +3502,71 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
+@@ -3347,41 +3582,71 @@ static ID3DBlob* eng_shader(const char* hlsl, int stage, const char* what)
      return blob;
  }
  
@@ -1602,7 +1758,7 @@ index 0910d7e3..ed92506b 100644
  }
  
  /* The vertex constants a vertex program's text reads, a bit for every
-@@ -3405,13 +3590,19 @@ static u32 eng_vs_blocks(const char* vs)
+@@ -3405,13 +3670,19 @@ static u32 eng_vs_blocks(const char* vs)
      return decl == 1 ? m : ENG_VS_BLOCKS_ALL;
  }
  
@@ -1623,7 +1779,7 @@ index 0910d7e3..ed92506b 100644
      if (!rt_count) rt_count = 1;
      if (rt_count > RSX_BE_MAX_COLOR_TARGETS) rt_count = RSX_BE_MAX_COLOR_TARGETS;
      if (s_pipe_count >= ENG_MAX_PIPES) return 0;
-@@ -3419,8 +3610,8 @@ static u32 eng_pipeline_create_locked(ID3DBlob* vs, ID3DBlob* ps, const char* vs
+@@ -3419,8 +3690,8 @@ static u32 eng_pipeline_create_locked(ID3DBlob* vs, ID3DBlob* ps, const char* vs
  
      EngPipeline* p = &s_pipe[s_pipe_count];
      memset(p, 0, sizeof *p);
@@ -1634,7 +1790,7 @@ index 0910d7e3..ed92506b 100644
      if (wp) p->ps_plain = _strdup(ps_hlsl);   /* at any scale: a rescale rebuilds from it */
      p->vs_blocks = eng_vs_blocks(vs_hlsl);
      p->hdr_plane = strstr(ps_hlsl, "rsx_hdr_plane") != NULL;
-@@ -3435,8 +3626,7 @@ static u32 eng_pipeline_create_locked(ID3DBlob* vs, ID3DBlob* ps, const char* vs
+@@ -3435,8 +3706,7 @@ static u32 eng_pipeline_create_locked(ID3DBlob* vs, ID3DBlob* ps, const char* vs
      }
      D3D12_GRAPHICS_PIPELINE_STATE_DESC* pd = &p->desc;
      pd->pRootSignature = s_rootsig;
@@ -1644,7 +1800,7 @@ index 0910d7e3..ed92506b 100644
      pd->InputLayout.pInputElementDescs = layout->count ? p->il : NULL;
      pd->InputLayout.NumElements = layout->count;
      pd->SampleMask = UINT_MAX;
-@@ -3532,6 +3722,62 @@ static u32 eng_pipeline_create(void* user, const char* vs_hlsl, const char* ps_h
+@@ -3532,6 +3802,62 @@ static u32 eng_pipeline_create(void* user, const char* vs_hlsl, const char* ps_h
      return h;
  }
  
@@ -1707,7 +1863,7 @@ index 0910d7e3..ed92506b 100644
  static void eng_pipeline_release(void* user, u32 pipeline)
  {
      (void)user;
-@@ -3863,6 +4109,30 @@ static void eng_draw(void* user, rsx_topology topology, const void* vertices, u3
+@@ -3863,6 +4189,30 @@ static void eng_draw(void* user, rsx_topology topology, const void* vertices, u3
      r->vis = s_vis_cur;
      eng_record_mv(r);
  }
@@ -1738,7 +1894,7 @@ index 0910d7e3..ed92506b 100644
  static void eng_draw_buffer(void* user, rsx_topology topology, u32 buffer, u32 vb_off,
                              u32 vertex_count, u32 stride, u32 ib_off, u32 index_count)
  {
-@@ -4842,6 +5112,7 @@ static void eng_encode_draw(const EngRecord* r)
+@@ -4842,6 +5192,7 @@ static void eng_encode_draw(const EngRecord* r)
          for (u32 k = 0; ms && k < nrt; k++) { EngObj* o = eng_owner(r->rt[k]); ms = o && o->ms != NULL; }
          if (ms) ms = eng_ms_make(depth);
      }
@@ -1746,7 +1902,7 @@ index 0910d7e3..ed92506b 100644
      ID3D12PipelineState* pso = ms ? eng_pso_ms(r->pipeline, topo_class(r->topology))
                                    : eng_pso_for(r->pipeline, topo_class(r->topology), !scaled);
      if (!pso) return;
-@@ -5110,6 +5381,7 @@ static int eng_encode_copy_draw(const EngRecord* r, u32 T, u32 S)
+@@ -5110,6 +5461,7 @@ static int eng_encode_copy_draw(const EngRecord* r, u32 T, u32 S)
       * to resolve the whole twin first: at 4K, ~25 snapshots a frame, that
       * resolve was the largest single item of the MSAA frame's GPU time. */
      const int ms = t->ms && t->ms_dirty;
@@ -1754,7 +1910,7 @@ index 0910d7e3..ed92506b 100644
      ID3D12PipelineState* pso = eng_copy_pso(r->pipeline, topo_class(r->topology), sn->fmt, ms);
      if (!pso) return 0;
      D3D12_GPU_VIRTUAL_ADDRESS vb_va, ib_va; u32 vleft;
-@@ -5267,6 +5539,7 @@ static void eng_encode_mv_draw(const EngRecord* r)
+@@ -5267,6 +5619,7 @@ static void eng_encode_mv_draw(const EngRecord* r)
      if (c0 != eng_owner(rsx_dlss_scene_color())) return;
      ID3D12Resource* res = NULL; u32* st = NULL; u64 rtvp = 0; int fresh = 0;
      if (!rsx_dlss_mv_target(c0->w, c0->h, &res, &st, &rtvp, &fresh)) return;
@@ -1762,7 +1918,7 @@ index 0910d7e3..ed92506b 100644
      ID3D12PipelineState* pso = eng_mv_pso(r->pipeline, topo_class(r->topology));
      if (!pso) return;
      D3D12_GPU_VIRTUAL_ADDRESS vb_va, ib_va; u32 vleft;
-@@ -5672,7 +5945,9 @@ static u64 eng_submit_list(u64 batch_fence)
+@@ -5672,7 +6025,9 @@ static u64 eng_submit_list(u64 batch_fence)
          s_ts_slot[s_slot].tr = 0;
          EngTrSub* ts = tr_on() && s_tr_cur ? &s_trs[s_tr_cur - 1] : NULL;
          if (ts) { s_ts_slot[s_slot].tr = s_tr_cur; ts->exec = tr_now(); ts->recs = s_enc.at; ts->queries = s_q_used; ts->draws = (u32)(s_gt_draws - s_tr_d0); ts->wait = s_submit_kind; ts->rec = s_tr_first; s_tr_first = 0; }
@@ -1773,7 +1929,7 @@ index 0910d7e3..ed92506b 100644
          if (ts) ts->done = tr_now();
      }
      u64 f = batch_fence;
-@@ -6486,6 +6761,7 @@ static void eng_submit_done(void)
+@@ -6486,6 +6841,7 @@ static void eng_submit_done(void)
  
  static void eng_submit(u32 present_surface, int wait)
  {
@@ -1781,7 +1937,7 @@ index 0910d7e3..ed92506b 100644
      if (!s_walker_tid) s_walker_tid = GetCurrentThreadId();
      if (!s_ready) {
          eng_enc_drain();
-@@ -7000,6 +7276,8 @@ static const rsx_draw_backend s_engine_backend = {
+@@ -7000,6 +7356,8 @@ static const rsx_draw_backend s_engine_backend = {
      .query_report         = eng_query_report,
      .pipeline_create      = eng_pipeline_create,
      .pipeline_release     = eng_pipeline_release,
@@ -1790,7 +1946,7 @@ index 0910d7e3..ed92506b 100644
      .bind_targets         = eng_bind_targets,
      .bind_pipeline        = eng_bind_pipeline,
      .bind_vs_constants    = eng_bind_vs_constants,
-@@ -7012,6 +7290,7 @@ static const rsx_draw_backend s_engine_backend = {
+@@ -7012,6 +7370,7 @@ static const rsx_draw_backend s_engine_backend = {
      .set_stencil_ref      = eng_set_stencil_ref,
      .set_depth_bias       = eng_set_depth_bias,
      .draw                 = eng_draw,
