@@ -55,6 +55,7 @@ set "P5_CRASH_FILE=%~dp0logs\crash%1.txt"
 set "CODE=%ERRORLEVEL%"
 >> "logs\run%1.log" echo [bat] code de sortie %CODE%
 for %%V in (version-*.txt) do >> "logs\run%1.log" echo [bat] %%~nV
+>> "logs\run%1.log" echo [bat] reglages RSX_SCALE=%RSX_SCALE% RSX_DISPLAY=%RSX_DISPLAY%
 if %CODE% LSS 0 set "PLANTE=1"
 if defined PLANTE echo    plantage, code %CODE%
 exit /b 0
