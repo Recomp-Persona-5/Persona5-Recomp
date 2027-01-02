@@ -1,30 +1,4 @@
-Septième bêta : beaucoup moins de saccades au premier passage dans un lieu. Décompressez-la, puis relancez **Installer** avec le même ISO.
-
-**Votre propre disque européen (`BLES02247`) est nécessaire**, en ISO déchiffrée : aucun fichier du jeu n'est fourni, le jeu est compilé sur votre PC.
-
-1. Décompressez le zip dans un dossier au chemin court, par exemple `D:\P5`.
-2. Ouvrez `Persona5Recomp-Launcher.exe`, cliquez sur **Installer** et choisissez votre ISO (15 minutes à plus d'une heure).
-3. Cliquez sur **Jouer**.
-
-**Mise à jour sans tout refaire** : déplacez le dossier `travail` de l'ancienne version dans la nouvelle, à côté du lanceur, avant de cliquer sur **Installer**. Vos sauvegardes sont dedans : copiez-les avant.
-
-**Nouveau**
-- L'installation prépare tous les shaders du jeu, à partir de votre disque. Avant, l'image s'arrêtait à chaque nouveau décor. Cette étape prend quelques minutes et environ 300 Mo.
-- **M** ouvre aussi les réglages, pour les portables où F1 est une touche système.
-
-**Corrigé**
-- Après une mise à jour, l'ancien jeu restait en place sans avertissement : le menu F1 et les nouvelles manettes semblaient ne pas marcher. Le lanceur le signale, et RecompLauncher refait l'installation.
-- Un appui court sur F1 pendant une saccade était perdu.
-- Installation arrêtée sur une erreur de `tar.exe` sur certains Windows.
-- L'installateur vérifie la place libre (40 Go) avant de commencer.
-
-**Pas encore essayé en jeu** : la touche M et les appuis courts sur F1. Si l'un des deux pose problème, ouvrez une issue.
-
-**Problèmes connus** : léger ralentissement à la fin d'un combat, décor des combats qui bouge légèrement. Les manettes n'ont pas toutes été essayées : si la vôtre pose problème, ouvrez une issue avec son nom, affiché en bas du menu F1. Personne n'a encore fini le jeu : gardez plusieurs sauvegardes.
-
----
-
-Seventh beta: far fewer hitches the first time you enter a place. Unzip it, then run **Install** again with the same ISO.
+Eighth beta: a much faster start on slow disks, and an FPS report to share. Unzip it, then run **Install** again with the same ISO.
 
 **You need your own European disc (`BLES02247`)**, as a decrypted ISO: no game file is included, the game is compiled on your PC.
 
@@ -34,16 +8,38 @@ Seventh beta: far fewer hitches the first time you enter a place. Unzip it, then
 
 **Updating without starting over**: move the `travail` folder of the old version into the new one, next to the launcher, before you click **Install**. Your saves are in it: copy them first.
 
-**New**
-- The install prepares every shader of the game, from your own disc. Before, the picture stopped at each new place. This step takes a few minutes and about 300 MB.
-- **M** opens the settings too, for laptops where F1 is a system key.
-
 **Fixed**
-- After an update the old game stayed in place without a word: the F1 menu and the new pads seemed not to work. The launcher now says so, and RecompLauncher builds the game again.
-- A short press on F1 during a hitch was lost.
-- Install stopping on a `tar.exe` error on some versions of Windows.
-- The installer checks the free space (40 GB) before it starts.
+- Beta 7 opened every prepared shader at each cold start. On a laptop with an external disk, the title screen came after 99 seconds; it now comes after 24.
 
-**Not tried in the game yet**: the M key and short presses on F1. If either misbehaves, open an issue.
+**New**
+- `RAPPORT_FPS.bat`, in `travail\jeu`, sums up your last session: your PC and its FPS, ready to paste. Nothing is sent by itself. [FPS by PC](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/FPS.md)
+- A clear [legal notice](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/LEGAL.md), and links to the official stores.
+
+**Tried**: the start, the main menu, F1 and M, on a laptop. The full install from the disc has not been run again with this version.
 
 **Known issues**: slight slowdown at the end of a fight, battle scenery that moves slightly. Not every pad has been tried: if yours misbehaves, open an issue with its name, shown at the bottom of the F1 menu. Nobody has finished the game yet: keep several saves.
+
+---
+
+**Français**
+
+Huitième bêta : démarrage bien plus rapide sur les disques lents, et un rapport de FPS à partager. Décompressez-la, puis relancez **Installer** avec le même ISO.
+
+**Votre propre disque européen (`BLES02247`) est nécessaire**, en ISO déchiffrée : aucun fichier du jeu n'est fourni, le jeu est compilé sur votre PC.
+
+1. Décompressez le zip dans un dossier au chemin court, par exemple `D:\P5`.
+2. Ouvrez `Persona5Recomp-Launcher.exe`, cliquez sur **Installer** et choisissez votre ISO (15 minutes à plus d'une heure).
+3. Cliquez sur **Jouer**.
+
+**Mise à jour sans tout refaire** : déplacez le dossier `travail` de l'ancienne version dans la nouvelle, à côté du lanceur, avant de cliquer sur **Installer**. Vos sauvegardes sont dedans : copiez-les avant.
+
+**Corrigé**
+- La bêta 7 ouvrait chaque shader préparé à chaque démarrage à froid. Sur un portable avec un disque externe, l'écran titre arrivait après 99 secondes ; il arrive maintenant après 24.
+
+**Nouveau**
+- `RAPPORT_FPS.bat`, dans `travail\jeu`, résume votre dernière partie : votre PC et ses FPS, prêts à coller. Rien n'est envoyé tout seul. [FPS selon le PC](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/FPS.md#français)
+- Des [mentions légales](https://github.com/Recomp-Persona-5/Persona5-Recomp/blob/main/docs/LEGAL.md#français) claires, et les liens des boutiques officielles.
+
+**Essayé** : le démarrage, le menu principal, F1 et M, sur un portable. L'installation complète depuis le disque n'a pas été refaite avec cette version.
+
+**Problèmes connus** : léger ralentissement à la fin d'un combat, décor des combats qui bouge légèrement. Les manettes n'ont pas toutes été essayées : si la vôtre pose problème, ouvrez une issue avec son nom, affiché en bas du menu F1. Personne n'a encore fini le jeu : gardez plusieurs sauvegardes.
