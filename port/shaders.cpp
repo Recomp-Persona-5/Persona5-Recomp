@@ -227,6 +227,6 @@ int p5_prepare_shaders(const char* cpk, const char* elf)
     more.notify_all();
     for (auto& t : pool) t.join();
     printf("shaders: %d programs, %d compiled, %d already there or the same, %d failed\n", (int)seen.size(), (int)compiled, (int)kept, (int)failed);
-    return 0;
+    return compiled + kept ? 0 : 1;
 }
 #endif

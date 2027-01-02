@@ -41,6 +41,9 @@ $Outils = @(
        Url = 'https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-devel-3.4.22-mingw.zip'
        Sha = '18ae5d4d6fd5ee3d2f1b1333d317f849a3e0ac4dc1c607e2d8adc20a652ad24f' }
 )
+# Ouvre les .7z : le tar.exe de certains Windows ne sait pas lire leur compression (LZMA).
+$SeptZip = @{ Url = 'https://github.com/ip7z/7zip/releases/download/26.07/7zr.exe'
+              Sha = '62eaefc9b69b9e9946438f552ba465521988c10611ed5e703e6bbb15747f2beb' }
 # Disposition des touches des manettes moins connues (SDL_GameControllerDB, licence zlib).
 $Manettes = @{ Url = 'https://raw.githubusercontent.com/mdqinc/SDL_GameControllerDB/ad9777100860e892d4970b7061e0efddd08f9f8a/gamecontrollerdb.txt'
                Sha = 'c1f20cc2d80da42dcd056aaa95b4f1f1faa40eee7bb1bc8584b9633919b913b8' }
@@ -63,21 +66,30 @@ function Invoke-Outil {
     & $Programme @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Échec de $(Split-Path -Leaf $Programme) (code $LASTEXITCODE)." }
 }
+# Un fichier à l'empreinte vérifiée, téléchargé une seule fois.
+function Get-Fichier($url, $sha, $fichier) {
+    if (-not (Test-Path $fichier)) {
+        Write-Host "  téléchargement de $(Split-Path -Leaf $fichier)..."
+        Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile "$fichier.partiel"
+        Move-Item -Force "$fichier.partiel" $fichier
+    }
+    if ((Get-FileHash $fichier -Algorithm SHA256).Hash -ne $sha) {
+        Remove-Item $fichier
+        throw "Téléchargement abîmé : $(Split-Path -Leaf $fichier). Relancez. / Damaged download, run it again."
+    }
+}
 function Get-Outil($o) {
     $dossier = Join-Path $Travail "outils\$($o.Nom)"
     $temoin = Join-Path $dossier '.sha256'
     if ((Test-Path $temoin) -and ((Get-Content $temoin) -eq $o.Sha)) { return $dossier }
     $archive = Join-Path $Travail "telechargements\$(Split-Path -Leaf $o.Url)"
-    if (-not (Test-Path $archive)) {
-        Write-Host "  téléchargement de $($o.Nom)..."
-        Invoke-WebRequest -UseBasicParsing -Uri $o.Url -OutFile "$archive.partiel"
-        Move-Item "$archive.partiel" $archive
-    }
-    if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $o.Sha) {
-        throw "Empreinte incorrecte : supprimez $archive puis relancez."
-    }
+    Get-Fichier $o.Url $o.Sha $archive
     New-Item -ItemType Directory -Force $dossier | Out-Null
-    Invoke-Outil "$env:SystemRoot\System32\tar.exe" @('-xf', $archive, '-C', $dossier) | Out-Host
+    if ($archive -like '*.7z') {
+        $7zr = Join-Path $Travail 'telechargements\7zr-26.07.exe'
+        Get-Fichier $SeptZip.Url $SeptZip.Sha $7zr
+        Invoke-Outil $7zr @('x', '-y', '-bso0', '-bsp0', "-o$dossier", $archive) | Out-Host
+    } else { Invoke-Outil "$env:SystemRoot\System32\tar.exe" @('-xf', $archive, '-C', $dossier) | Out-Host }
     Set-Content $temoin $o.Sha
     return $dossier
 }
@@ -99,6 +111,14 @@ $CeFourni = Join-Path $PSScriptRoot 'ps3recomp-ce'
 $Ce = if (Test-Path "$CeFourni\tools\ppu_lifter.py") { $CeFourni } else { Join-Path $Travail 'ps3recomp-ce' }
 $Port = Join-Path $PSScriptRoot 'port'
 
+# La place, avant une heure de travail plutôt qu'au milieu. Un jeu déjà extrait a pris la sienne.
+if (-not $OutilsSeulement -and -not (Test-Path "$Jeu\Game")) {
+    $libre = try { (New-Object IO.DriveInfo ([IO.Path]::GetPathRoot($Travail))).AvailableFreeSpace } catch { $null }   # dossier réseau
+    if ($null -ne $libre -and $libre -lt 40GB) {
+        throw "Il faut 40 Go libres, il en reste $([math]::Floor($libre / 1GB)). / 40 GB of free space needed, $([math]::Floor($libre / 1GB)) left."
+    }
+}
+
 Write-Etape '1/7 Outils / tools' 0.01
 $dossiers = @{}
 foreach ($o in $Outils) { $dossiers[$o.Nom] = Get-Outil $o }
@@ -108,11 +128,7 @@ $Ffmpeg = (Get-ChildItem $dossiers.ffmpeg -Directory | Where-Object { Test-Path 
 
 $Sdl = (Get-ChildItem $dossiers.sdl3 -Directory | Select-Object -First 1).FullName + '\x86_64-w64-mingw32'
 $profils = Join-Path $Travail "telechargements\manettes-$($Manettes.Sha.Substring(0, 8)).txt"
-if (-not (Test-Path $profils)) {
-    Invoke-WebRequest -UseBasicParsing -Uri $Manettes.Url -OutFile "$profils.partiel"
-    if ((Get-FileHash "$profils.partiel" -Algorithm SHA256).Hash -ne $Manettes.Sha) { throw 'Empreinte incorrecte : gamecontrollerdb.txt' }
-    Move-Item "$profils.partiel" $profils
-}
+Get-Fichier $Manettes.Url $Manettes.Sha $profils
 
 Write-Etape '2/7 Toolkit ps3recomp-ce' 0.08
 $patch = Join-Path $PSScriptRoot 'patches\ps3recomp-ce.patch'
@@ -207,13 +223,17 @@ Write-Etape '7/7 Préparation des shaders, quelques minutes / preparing shaders,
 New-Item -ItemType Directory -Force "$Jeu\shaders" | Out-Null
 Push-Location -LiteralPath $Jeu
 $env:PS3RECOMP_DXBC_CACHE = 'shaders'
-& .\Persona5Recomp.exe --shaders 'Game\PS3_GAME\USRDIR\PS3.CPK' 'input\EBOOT.elf' | ForEach-Object {
-    if ($_ -match '^shaders (\d+)$') {
-        if ($env:RECOMPLAUNCHER) { [Console]::Out.WriteLine('progress {0} 7/7 Shaders {1} %', (0.91 + 0.0009 * $Matches[1]).ToString([Globalization.CultureInfo]::InvariantCulture), $Matches[1]) }
-        elseif ($Matches[1] % 10 -eq 0) { Write-Host "$($Matches[1]) %" }
-    } else { Write-Host $_ }
-}
-if ($LASTEXITCODE -ne 0) { Write-Host 'Shaders non préparés : ils le seront pendant le jeu. / Shaders not prepared: they will be while playing.' -ForegroundColor Yellow }
+$prets = $false
+try {
+    & .\Persona5Recomp.exe --shaders 'Game\PS3_GAME\USRDIR\PS3.CPK' 'input\EBOOT.elf' | ForEach-Object {
+        if ($_ -match '^shaders (\d+)$') {
+            if ($env:RECOMPLAUNCHER) { [Console]::Out.WriteLine('progress {0} 7/7 Shaders {1} %', (0.91 + 0.0009 * $Matches[1]).ToString([Globalization.CultureInfo]::InvariantCulture), $Matches[1]) }
+            elseif ($Matches[1] % 10 -eq 0) { Write-Host "$($Matches[1]) %" }
+        } else { Write-Host $_ }
+    }
+    $prets = $LASTEXITCODE -eq 0
+} catch { Write-Host $_ }   # un antivirus qui bloque l'exe, par exemple
+if (-not $prets) { Write-Host 'Shaders non préparés : ils le seront pendant le jeu. / Shaders not prepared: they will be while playing.' -ForegroundColor Yellow }
 Pop-Location
 
 Write-Host "`nTerminé / done: $Jeu\LANCER.bat" -ForegroundColor Green
