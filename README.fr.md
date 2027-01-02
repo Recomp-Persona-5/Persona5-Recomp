@@ -1,4 +1,4 @@
-<h1 align="center">Persona 5 Recomp</h1>
+<p align="center"><a href="https://recomp-persona-5.github.io/fr/"><img src="docs/banner.svg" alt="Persona 5 Recomp" width="100%" /></a></p>
 
 <p align="center">
   <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Jaquette de Persona 5" width="230" />
@@ -7,15 +7,24 @@
 
 <p align="center"><b>Persona 5 (PS3) en jeu Windows natif, sans émulateur.</b></p>
 
-<p align="center"><a href="README.md">English</a> · <b>Français</b></p>
+<p align="center"><a href="https://recomp-persona-5.github.io/fr/">Site</a> · <a href="README.md">English</a> · <b>Français</b></p>
 
 <p align="center">
+  <a href="#acheter-les-jeux-officiels">Acheter les jeux</a> ·
   <a href="#installation">Installation</a> ·
+  <a href="#plateformes">Plateformes</a> ·
   <a href="#où-en-est-le-jeu">Où en est le jeu</a> ·
   <a href="#touches">Touches</a> ·
   <a href="#réglages">Réglages</a> ·
   <a href="#sauvegardes">Sauvegardes</a> ·
   <a href="#ça-ne-marche-pas">Ça ne marche pas</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Recomp-Persona-5/Persona5-Recomp/releases"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-versions-d8101c?style=for-the-badge&amp;labelColor=111111" alt="Télécharger" /></a>
+  <a href="docs/PLATFORMS.md#français"><img src="https://img.shields.io/badge/Windows-b%C3%AAta-d8101c?style=for-the-badge&amp;labelColor=111111" alt="Windows" /></a>
+  <a href="docs/PLATFORMS.md#français"><img src="https://img.shields.io/badge/Steam%20Deck%20%7C%20Linux-exp%C3%A9rimental-777777?style=for-the-badge&amp;labelColor=111111" alt="Steam Deck, Linux" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-ffffff?style=for-the-badge&amp;labelColor=111111" alt="Licence MIT" /></a>
 </p>
 
 <p align="center">
@@ -77,6 +86,17 @@ powershell -ExecutionPolicy Bypass -File installer.ps1 -Iso "D:\Persona 5.iso"
 Pour jouer, ouvrez `travail\jeu\LANCER.bat`.
 
 </details>
+
+## Plateformes
+
+| Plateforme | État |
+|---|---|
+| Windows 10 et 11 | disponible, en bêta |
+| Steam Deck et Linux | expérimental avec Proton, pas encore essayé sur une vraie machine |
+| Mac | pas disponible |
+| Android | pas disponible |
+
+Comment essayer, et ce qui manque : [Plateformes](docs/PLATFORMS.md#français). Un fichier pour Mac ou Android qui porte le nom de ce projet ne vient pas de nous.
 
 ## Où en est le jeu
 

@@ -15,6 +15,14 @@
 
 "FPS limit" matters: with a limit of 30, 30 is the best possible result. The last line covers the main menu only; towns and fights are not measured on that PC yet.
 
+### What players say
+
+| PC | Memory | Version | Comment |
+|---|---|---|---|
+| Core i5-8400, GTX 1070, Windows 10 | 16 GB | beta 6 | "Tourne très bien" (runs very well), no FPS given |
+
+From an anonymous review on [RecompLauncher](https://recomplauncher.com/game/persona5-recomp).
+
 ## Measure yours
 
 1. Play, go to the place you want to measure and stay there for one minute.

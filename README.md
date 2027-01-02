@@ -1,4 +1,4 @@
-<h1 align="center">Persona 5 Recomp</h1>
+<p align="center"><a href="https://recomp-persona-5.github.io/"><img src="docs/banner.svg" alt="Persona 5 Recomp" width="100%" /></a></p>
 
 <p align="center">
   <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Persona 5 cover art" width="230" />
@@ -7,17 +7,24 @@
 
 <p align="center"><b>Persona 5 (PS3) as a native Windows game, no emulator.</b></p>
 
-<p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
+<p align="center"><a href="https://recomp-persona-5.github.io/">Website</a> · <b>English</b> · <a href="README.fr.md">Français</a></p>
 
 <p align="center">
   <a href="#buy-the-official-games">Buy the games</a> ·
   <a href="#install">Install</a> ·
+  <a href="#platforms">Platforms</a> ·
   <a href="#where-the-game-stands">Status</a> ·
   <a href="#controls">Controls</a> ·
   <a href="#settings">Settings</a> ·
   <a href="#saves">Saves</a> ·
-  <a href="#linux-and-steam-deck">Linux and Steam Deck</a> ·
   <a href="#something-is-wrong">Something is wrong</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Recomp-Persona-5/Persona5-Recomp/releases"><img src="https://img.shields.io/badge/Download-releases-d8101c?style=for-the-badge&amp;labelColor=111111" alt="Download" /></a>
+  <a href="docs/PLATFORMS.md"><img src="https://img.shields.io/badge/Windows-beta-d8101c?style=for-the-badge&amp;labelColor=111111" alt="Windows" /></a>
+  <a href="docs/PLATFORMS.md"><img src="https://img.shields.io/badge/Steam%20Deck%20%7C%20Linux-experimental-777777?style=for-the-badge&amp;labelColor=111111" alt="Steam Deck, Linux" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-ffffff?style=for-the-badge&amp;labelColor=111111" alt="MIT licence" /></a>
 </p>
 
 <p align="center">
@@ -80,6 +87,17 @@ To play, open `travail\jeu\LANCER.bat`.
 
 </details>
 
+## Platforms
+
+| Platform | State |
+|---|---|
+| Windows 10 and 11 | available, in beta |
+| Steam Deck and Linux | experimental through Proton, not tried on a real machine yet |
+| Mac | not available |
+| Android | not available |
+
+How to try it, and what is missing: [Platforms](docs/PLATFORMS.md). A file for Mac or Android that carries this project's name does not come from us.
+
 ## Where the game stands
 
 The intro, the menus and the beginning of the game work. Nobody has finished it yet: expect bugs, and keep several saves.
@@ -137,10 +155,6 @@ Running the installer again keeps your settings.
 ## Saves
 
 They are in `travail\jeu\hdd0\home\00000001\savedata`. Copy that folder before changing version.
-
-## Linux and Steam Deck
-
-Not supported yet, and not tested. The build is a Windows program: running it through Proton may work, but nobody has tried it.
 
 ## Something is wrong
 
