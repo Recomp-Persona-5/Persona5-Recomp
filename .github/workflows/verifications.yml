@@ -23,7 +23,7 @@ jobs:
           [void][Management.Automation.Language.Parser]::ParseFile("$PWD/installer.ps1", [ref]$null, [ref]$e)
           if ($e) { $e; exit 1 }
           python3 -m compileall -q outils; if ($LASTEXITCODE) { exit 1 }
-          Get-ChildItem outils/*.sh | ForEach-Object { bash -n $_.FullName; if ($LASTEXITCODE) { exit 1 } }
+          Get-ChildItem outils/*.sh, lanceur/*.sh | ForEach-Object { bash -n $_.FullName; if ($LASTEXITCODE) { exit 1 } }
       - name: Le correctif du toolkit s'applique au commit épinglé
         run: |
           commit=$(grep -oP "Commit = '\K[0-9a-f]{40}" installer.ps1)
@@ -32,3 +32,20 @@ jobs:
           git fetch -q --depth 1 https://github.com/dysasm/ps3recomp-ce.git "$commit"
           git checkout -q FETCH_HEAD
           git apply --check --ignore-whitespace "$GITHUB_WORKSPACE/patches/ps3recomp-ce.patch"
+  # Le lanceur Linux avec un vrai Wine et un faux jeu, qui vérifie ce qu'il reçoit.
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends wine wine64 gcc-mingw-w64-x86-64
+      - name: LANCER.sh avec Wine
+        env: { P5_WINE: wine, WINEDEBUG: -all, WINEDLLOVERRIDES: 'mscoree,mshtml=' }
+        run: |
+          jeu="$RUNNER_TEMP/Jeu d'essai é" && mkdir -p "$jeu/input" "$jeu/Game/PS3_GAME/USRDIR"
+          touch "$jeu/input/EBOOT.elf" "$jeu/Game/PS3_GAME/USRDIR/hdd.cpk" "$jeu/version-essai.txt"
+          cp lanceur/LANCER.sh "$jeu" && sed 's/$/\r/' lanceur/REGLAGES.txt > "$jeu/REGLAGES.txt"
+          x86_64-w64-mingw32-gcc -municode -o "$jeu/Persona5Recomp.exe" outils/faux_jeu.c
+          cd / && bash "$jeu/LANCER.sh" || { cat "$jeu/logs/run1.log"; exit 1; }
+          grep -q 'Last minute: 59.0 FPS' "$jeu/rapport_fps.txt"
+          ! grep -q "$RUNNER_TEMP" "$jeu/rapport_fps.txt"

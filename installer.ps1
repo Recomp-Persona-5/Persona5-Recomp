@@ -214,7 +214,7 @@ Copy-Item "$Build\MyGameRecomp.exe" "$Jeu\Persona5Recomp.exe"
 Copy-Item "$Sdl\bin\SDL3.dll" $Jeu
 Copy-Item $profils "$Jeu\gamecontrollerdb.txt"
 Copy-Item "$PSScriptRoot\lanceur\LANCER.bat" $Jeu
-Copy-Item "$PSScriptRoot\lanceur\RAPPORT_FPS.bat", "$PSScriptRoot\lanceur\RAPPORT_FPS.ps1" $Jeu
+Copy-Item "$PSScriptRoot\lanceur\RAPPORT_FPS.bat", "$PSScriptRoot\lanceur\RAPPORT_FPS.ps1", "$PSScriptRoot\lanceur\LANCER.sh" $Jeu
 if (-not (Test-Path "$Jeu\REGLAGES.txt")) { Copy-Item "$PSScriptRoot\lanceur\REGLAGES.txt" $Jeu }   # garde ceux du joueur
 foreach ($dll in 'avcodec-*.dll', 'avutil-*.dll', 'swresample-*.dll') { Copy-Item "$Ffmpeg\bin\$dll" $Jeu }
 
