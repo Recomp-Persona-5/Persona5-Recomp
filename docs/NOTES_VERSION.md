@@ -18,6 +18,8 @@ Septième bêta : beaucoup moins de saccades au premier passage dans un lieu. D�
 - Installation arrêtée sur une erreur de `tar.exe` sur certains Windows.
 - L'installateur vérifie la place libre (40 Go) avant de commencer.
 
+**Pas encore essayé en jeu** : la touche M et les appuis courts sur F1. Si l'un des deux pose problème, ouvrez une issue.
+
 **Problèmes connus** : léger ralentissement à la fin d'un combat, décor des combats qui bouge légèrement. Les manettes n'ont pas toutes été essayées : si la vôtre pose problème, ouvrez une issue avec son nom, affiché en bas du menu F1. Personne n'a encore fini le jeu : gardez plusieurs sauvegardes.
 
 ---
@@ -41,5 +43,7 @@ Seventh beta: far fewer hitches the first time you enter a place. Unzip it, then
 - A short press on F1 during a hitch was lost.
 - Install stopping on a `tar.exe` error on some versions of Windows.
 - The installer checks the free space (40 GB) before it starts.
+
+**Not tried in the game yet**: the M key and short presses on F1. If either misbehaves, open an issue.
 
 **Known issues**: slight slowdown at the end of a fight, battle scenery that moves slightly. Not every pad has been tried: if yours misbehaves, open an issue with its name, shown at the bottom of the F1 menu. Nobody has finished the game yet: keep several saves.
