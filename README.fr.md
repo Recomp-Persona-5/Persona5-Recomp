@@ -1,8 +1,8 @@
-<p align="center"><a href="https://recomp-persona-5.github.io/fr/"><img src="docs/banner.svg" alt="Persona 5 Recomp" width="100%" /></a></p>
+<p align="center"><a href="https://recomp-persona-5.github.io/fr/"><img src="https://cdn2.steamgriddb.com/hero_thumb/d346c2bc24a74cc35bc7c84444da4925.jpg" alt="Persona 5 Recomp" width="100%" /></a></p>
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Jaquette de Persona 5" width="230" />
-  <br /><sub>Jaquette © ATLUS / SEGA</sub>
+  <img src="https://cdn2.steamgriddb.com/thumb/1266ec139fca80cab1939250958861b0.jpg" alt="Jaquette de Persona 5" width="230" />
+  <br /><sub>Visuels © ATLUS / SEGA. Bannière mise en ligne par <a href="https://www.steamgriddb.com/hero/16019">SirNinja</a>, jaquette par <a href="https://www.steamgriddb.com/grid/81216">Sapphyrre</a>, sur SteamGridDB.</sub>
 </p>
 
 <p align="center"><b>Persona 5 (PS3) en jeu Windows natif, sans émulateur.</b></p>
@@ -135,6 +135,10 @@ La suite est dans [Avancement](docs/AVANCEMENT.md).
 Le jeu lit les manettes Xbox, PlayStation et Switch, et la plupart des autres, en USB ou en Bluetooth. Le clavier marche toujours à côté. Fermez DS4Windows s'il tourne : il n'est plus nécessaire.
 
 Une manette inconnue reçoit une disposition courante, qui peut être fausse. Dans ce cas, ajoutez sa ligne à `travail\jeu\gamecontrollerdb.txt`, ou ouvrez une issue avec le nom de la manette, affiché en bas du menu F1.
+
+## Trophées
+
+Le menu F1 montre les 49 trophées du jeu, et une notification s'affiche quand vous en obtenez un. Depuis RecompLauncher, ils comptent aussi comme succès, sauf le platine. Ils sont gardés dans `travail\jeu\gamedata\trophies`.
 
 ## Réglages
 

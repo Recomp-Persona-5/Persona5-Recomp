@@ -1,8 +1,8 @@
-<p align="center"><a href="https://recomp-persona-5.github.io/"><img src="docs/banner.svg" alt="Persona 5 Recomp" width="100%" /></a></p>
+<p align="center"><a href="https://recomp-persona-5.github.io/"><img src="https://cdn2.steamgriddb.com/hero_thumb/d346c2bc24a74cc35bc7c84444da4925.jpg" alt="Persona 5 Recomp" width="100%" /></a></p>
 
 <p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Persona 5 cover art" width="230" />
-  <br /><sub>Cover art © ATLUS / SEGA</sub>
+  <img src="https://cdn2.steamgriddb.com/thumb/1266ec139fca80cab1939250958861b0.jpg" alt="Persona 5 cover art" width="230" />
+  <br /><sub>Artwork © ATLUS / SEGA. Banner uploaded by <a href="https://www.steamgriddb.com/hero/16019">SirNinja</a>, cover by <a href="https://www.steamgriddb.com/grid/81216">Sapphyrre</a>, on SteamGridDB.</sub>
 </p>
 
 <p align="center"><b>Persona 5 (PS3) as a native Windows game, no emulator.</b></p>
@@ -133,6 +133,10 @@ Other PCs, and how to measure and share yours: [FPS by PC](docs/FPS.md).
 The game reads Xbox, PlayStation and Switch pads, and most others, over USB or Bluetooth. The keyboard always works beside them. Close DS4Windows if it is running: it is no longer needed.
 
 An unknown pad is given a common layout, which may be wrong. If so, add its line to `travail\jeu\gamecontrollerdb.txt`, or open an issue with the pad's name, shown at the bottom of the F1 menu.
+
+## Trophies
+
+The F1 menu lists the game's 49 trophies, and a notice appears when you earn one. Started from RecompLauncher, they count as achievements too, except the platinum. They are kept in `travail\jeu\gamedata\trophies`.
 
 ## Settings
 

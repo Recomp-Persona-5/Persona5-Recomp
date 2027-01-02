@@ -11,7 +11,7 @@ Persona 5 Recomp is a free fan project. It is not made, sponsored, approved or s
 ## 2. Who owns what
 
 - Persona, Persona 5 and Persona 5 Royal, with their characters, music, images and logos, belong to ATLUS and SEGA. PlayStation belongs to Sony Interactive Entertainment.
-- The cover art on the home page belongs to ATLUS and SEGA. It is there to identify the game and is not under this project's licence.
+- The cover art and the banner belong to ATLUS and SEGA. They are there to identify the game and are not under this project's licence. They are shown from SteamGridDB, where [SirNinja](https://www.steamgriddb.com/hero/16019) uploaded the banner and [Sapphyrre](https://www.steamgriddb.com/grid/81216) the cover.
 - The code written for this project, and the modified ps3recomp-ce toolkit, are under the [MIT licence](../LICENSE). That licence gives no right over the game.
 
 ## 3. What is never distributed here
@@ -39,7 +39,7 @@ Checked on 2 January 2027. These versions do not work with this project, and buy
 
 ## 6. Privacy
 
-The game and the FPS report send nothing to this project. The installer downloads its tools from their publishers.
+The game and the FPS report send nothing to this project. When you start the game from RecompLauncher, the game tells it which trophies you earn and when a save is loaded. The installer downloads its tools from their publishers.
 
 ## 7. Rights holders
 
@@ -62,7 +62,7 @@ Persona 5 Recomp est un projet de fans gratuit. Il n'est ni réalisé, ni sponso
 ## 2. À qui appartient quoi
 
 - Persona, Persona 5 et Persona 5 Royal, avec leurs personnages, musiques, images et logos, appartiennent à ATLUS et SEGA. PlayStation appartient à Sony Interactive Entertainment.
-- La jaquette de la page d'accueil appartient à ATLUS et SEGA. Elle sert à identifier le jeu et n'est pas couverte par la licence du projet.
+- La jaquette et la bannière appartiennent à ATLUS et SEGA. Elles servent à identifier le jeu et ne sont pas couvertes par la licence du projet. Elles sont affichées depuis SteamGridDB, où [SirNinja](https://www.steamgriddb.com/hero/16019) a mis en ligne la bannière et [Sapphyrre](https://www.steamgriddb.com/grid/81216) la jaquette.
 - Le code écrit pour ce projet, et le toolkit ps3recomp-ce modifié, sont sous [licence MIT](../LICENSE). Cette licence ne donne aucun droit sur le jeu.
 
 ## 3. Ce qui n'est jamais distribué ici
@@ -92,7 +92,7 @@ Vérifié le 2 janvier 2027. Ces versions ne marchent pas avec ce projet, et les
 
 ## 6. Vie privée
 
-Le jeu et le rapport de FPS n'envoient rien à ce projet. L'installateur télécharge ses outils chez leurs éditeurs.
+Le jeu et le rapport de FPS n'envoient rien à ce projet. Lancé depuis RecompLauncher, le jeu lui indique les trophées obtenus et le chargement d'une sauvegarde. L'installateur télécharge ses outils chez leurs éditeurs.
 
 ## 7. Ayants droit
 
