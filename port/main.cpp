@@ -499,12 +499,19 @@ static void port_extension_stop_once(void)
     if (auto stop = port_extension()->stop) stop();
 }
 
+#ifdef _WIN32
+int p5_prepare_shaders(const char* cpk, const char* elf);   /* shaders.cpp */
+#endif
+
 int main(int argc, char** argv)
 {
     if (argc < 2) {
         printf("usage: %s <PPU ELF>\n", argv[0]);
         return 2;
     }
+#ifdef _WIN32
+    if (argc == 4 && !strcmp(argv[1], "--shaders")) return p5_prepare_shaders(argv[2], argv[3]);
+#endif
 
 #ifdef _WIN32
 #pragma comment(lib, "winmm.lib")

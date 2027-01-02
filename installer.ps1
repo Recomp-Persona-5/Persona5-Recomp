@@ -99,7 +99,7 @@ $CeFourni = Join-Path $PSScriptRoot 'ps3recomp-ce'
 $Ce = if (Test-Path "$CeFourni\tools\ppu_lifter.py") { $CeFourni } else { Join-Path $Travail 'ps3recomp-ce' }
 $Port = Join-Path $PSScriptRoot 'port'
 
-Write-Etape '1/6 Outils / tools' 0.01
+Write-Etape '1/7 Outils / tools' 0.01
 $dossiers = @{}
 foreach ($o in $Outils) { $dossiers[$o.Nom] = Get-Outil $o }
 $env:PATH = "$($dossiers.winlibs)\mingw64\bin;$env:PATH"
@@ -114,7 +114,7 @@ if (-not (Test-Path $profils)) {
     Move-Item "$profils.partiel" $profils
 }
 
-Write-Etape '2/6 Toolkit ps3recomp-ce' 0.08
+Write-Etape '2/7 Toolkit ps3recomp-ce' 0.08
 $patch = Join-Path $PSScriptRoot 'patches\ps3recomp-ce.patch'
 $version = "$($Toolkit.Commit) $((Get-FileHash $patch -Algorithm SHA256).Hash)"
 $temoin = Join-Path $Travail 'toolkit.txt'
@@ -129,7 +129,7 @@ if ($Ce -ne $CeFourni -and (-not (Test-Path $temoin) -or (Get-Content $temoin) -
     Set-Content $temoin $version
 }
 
-# Nos outils et Windows, rien d'autre : clang prenait le « ld » d'un autre programme trouvé dans le PATH du joueur.
+# Nos outils et Windows, rien d'autre : avec COMPILER_PATH, clang prenait le « ld » d'un autre programme du joueur.
 $env:PATH = "$($dossiers.winlibs)\mingw64\bin;$env:SystemRoot\System32;$env:SystemRoot;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
 foreach ($v in 'COMPILER_PATH', 'GCC_EXEC_PREFIX', 'CCC_OVERRIDE_OPTIONS', 'CC', 'CXX', 'CFLAGS', 'CXXFLAGS', 'CPPFLAGS', 'LDFLAGS', 'CPATH', 'C_INCLUDE_PATH', 'CPLUS_INCLUDE_PATH', 'LIBRARY_PATH', 'CMAKE_PREFIX_PATH', 'PYTHONHOME', 'PYTHONPATH') {
     Remove-Item "Env:$v" -ErrorAction SilentlyContinue
@@ -144,7 +144,7 @@ if ($OutilsSeulement) {
     exit 0
 }
 
-Write-Etape '3/6 Disque / disc' 0.1
+Write-Etape '3/7 Disque / disc' 0.1
 Invoke-Outil $Python @("$PSScriptRoot\outils\extraire_iso.py", $Iso, "$Jeu\Game")
 if (-not (Test-Path $Elf)) {
     New-Item -ItemType Directory -Force "$Jeu\input" | Out-Null
@@ -153,7 +153,7 @@ if (-not (Test-Path $Elf)) {
     if (-not (Test-Path $Elf)) { throw "RPCS3 n'a pas pu déchiffrer EBOOT.BIN." }
 }
 
-Write-Etape '4/6 Recompilation du code du jeu / recompiling the game code' 0.3
+Write-Etape '4/7 Recompilation du code du jeu / recompiling the game code' 0.3
 $empreinte = "$version $((Get-FileHash $Elf -Algorithm SHA256).Hash) $((Get-FileHash "$Port\lift_jobs.py").Hash) $((Get-FileHash "$Port\fps60.json").Hash)"
 $temoin = Join-Path $Gen 'version.txt'
 if (-not (Test-Path $temoin) -or (Get-Content $temoin) -ne $empreinte -or -not (Test-Path "$Port\jobs\p5_jobs.c")) {
@@ -169,7 +169,7 @@ if (-not (Test-Path $temoin) -or (Get-Content $temoin) -ne $empreinte -or -not (
     Set-Content $temoin $empreinte
 }
 
-Write-Etape '5/6 Compilation, longue la première fois / compiling, slow the first time' 0.4
+Write-Etape '5/7 Compilation, longue la première fois / compiling, slow the first time' 0.4
 if ($Taches -le 0) {
     $go = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
     $Taches = [math]::Max(1, [math]::Min([Environment]::ProcessorCount, $go - 3))
@@ -193,12 +193,28 @@ Invoke-Outil cmake @('-S', $Port, '-B', $Build, '-G', 'Ninja',
     '-DPS3RECOMP_FFMPEG_RUNTIME=ON', "-DPS3RECOMP_FFMPEG_INCLUDE_DIR=$(& $cm "$Ffmpeg\include")")
 Invoke-Outil ninja @('-C', $Build, '-j', "$Taches")
 
-Write-Etape '6/6 Assemblage / putting it together' 0.98
+Write-Etape '6/7 Assemblage / putting it together' 0.9
 Copy-Item "$Build\MyGameRecomp.exe" "$Jeu\Persona5Recomp.exe"
 Copy-Item "$Sdl\bin\SDL3.dll" $Jeu
 Copy-Item $profils "$Jeu\gamecontrollerdb.txt"
 Copy-Item "$PSScriptRoot\lanceur\LANCER.bat" $Jeu
 if (-not (Test-Path "$Jeu\REGLAGES.txt")) { Copy-Item "$PSScriptRoot\lanceur\REGLAGES.txt" $Jeu }   # garde ceux du joueur
 foreach ($dll in 'avcodec-*.dll', 'avutil-*.dll', 'swresample-*.dll') { Copy-Item "$Ffmpeg\bin\$dll" $Jeu }
+
+# Les shaders du jeu, compilés d'avance : sinon l'image s'arrête la première fois qu'une scène en a besoin. Chemins
+# relatifs, pour un dossier au nom accentué. Un échec n'empêche pas de jouer.
+Write-Etape '7/7 Préparation des shaders, quelques minutes / preparing shaders, a few minutes' 0.91
+New-Item -ItemType Directory -Force "$Jeu\shaders" | Out-Null
+Push-Location -LiteralPath $Jeu
+$env:PS3RECOMP_DXBC_CACHE = 'shaders'
+& .\Persona5Recomp.exe --shaders 'Game\PS3_GAME\USRDIR\PS3.CPK' 'input\EBOOT.elf' | ForEach-Object {
+    if ($_ -match '^shaders (\d+)$') {
+        if ($env:RECOMPLAUNCHER) { [Console]::Out.WriteLine('progress {0} 7/7 Shaders {1} %', (0.91 + 0.0009 * $Matches[1]).ToString([Globalization.CultureInfo]::InvariantCulture), $Matches[1]) }
+        elseif ($Matches[1] % 10 -eq 0) { Write-Host "$($Matches[1]) %" }
+    } else { Write-Host $_ }
+}
+if ($LASTEXITCODE -ne 0) { Write-Host 'Shaders non préparés : ils le seront pendant le jeu. / Shaders not prepared: they will be while playing.' -ForegroundColor Yellow }
+Pop-Location
+
 Write-Host "`nTerminé / done: $Jeu\LANCER.bat" -ForegroundColor Green
 if ($Pause) { Read-Host 'Entrée pour fermer / Enter to close' | Out-Null }

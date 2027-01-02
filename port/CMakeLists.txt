@@ -185,6 +185,7 @@ add_executable(${PROJECT_NAME}
     rig.c
     overlay.cpp
     menu.cpp
+    shaders.cpp
     autoboot.c
     cadence.cpp
     portraits.cpp
