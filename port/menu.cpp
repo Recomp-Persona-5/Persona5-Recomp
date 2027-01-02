@@ -1,4 +1,5 @@
-/* F1: the settings of this port, changed while the game runs and kept in REGLAGES.txt. Opens with L3 + R3 too.
+/* F1 or M: the settings of this port, changed while the game runs and kept in REGLAGES.txt. Opens with L3 + R3 too.
+ * M is for the laptops whose F1 is a system key unless Fn is held.
  * F11 switches between window and full screen.
  *
  * The page is drawn by GDI into a bitmap when something on it changes, copied to a texture and laid over the frame
@@ -182,7 +183,7 @@ static void menu_filter(CellPadHostPort* p)
     if (clear) { *p->buttons = 0; *p->lx = *p->ly = *p->rx = *p->ry = 128; *p->l2 = *p->r2 = 0; }
 }
 
-static bool focused(void)
+bool p5_focused(void)
 {
     DWORD pid = 0;
     HWND w = GetForegroundWindow();
@@ -211,9 +212,17 @@ static void menu_keys(void)
 {
     static unsigned was; static ULONGLONG next; static int f11, esc_held;
     unsigned d = 0;
-    const bool on = focused();
+    const bool on = p5_focused();
     auto down = [&](int vk) { return on && (GetAsyncKeyState(vk) & 0x8000) != 0; };
-    if (down(VK_F1)) d |= TOGGLE;
+    /* The low bit too: a press and release between two frames, lost otherwise when the picture stops. It is read in the
+     * background as well, so that a key typed elsewhere is forgotten. */
+    const int f1 = GetAsyncKeyState(VK_F1), m = GetAsyncKeyState('M');
+    if (on && (f1 & 0x8001)) d |= TOGGLE;
+    if (on && (m & 0x8001)) {   /* not while a name is typed: that window is another one of ours */
+        char cls[32] = "";
+        GetClassNameA(GetForegroundWindow(), cls, sizeof cls);
+        if (!strcmp(cls, "ps3recomp_d3d12_engine")) d |= TOGGLE;
+    }
     if (s_open) {
         if (down(VK_UP)) d |= UP;
         if (down(VK_DOWN)) d |= DOWN;
@@ -319,8 +328,8 @@ static void paint(int k)
     note[159] = 0;
     say(2, white, L, PAGE_H - 62, R, PAGE_H - 36, DT_LEFT, note);
     say(2, grey, L, PAGE_H - 36, R, PAGE_H - 10, DT_LEFT,
-        T(L"F1 ou L3 + R3 : fermer     Flèches : choisir et changer     F11 : plein écran",
-          L"F1 or L3 + R3: close     Arrows: choose and change     F11: full screen"));
+        T(L"F1, M ou L3 + R3 : fermer     Flèches : choisir et changer     F11 : plein écran",
+          L"F1, M or L3 + R3: close     Arrows: choose and change     F11: full screen"));
     GdiFlush();
 }
 

@@ -53,7 +53,7 @@ static void hud(const rsx_overlay_frame* f)
 {
     int& on = g_p5_hud;
     static int was = 0;
-    const int key = (GetAsyncKeyState(VK_F3) & 0x8000) != 0;
+    const int key = p5_focused() && (GetAsyncKeyState(VK_F3) & 0x8000) != 0;
     if (key && !was) on = !on;
     was = key;
 
@@ -88,7 +88,7 @@ static void hud(const rsx_overlay_frame* f)
         D3D12_RECT a = { x0, y0, x1, y1 }, b = { x0, y0, x0 + (int)((long long)(x1 - x0) * (done < ws.total ? done : ws.total) / ws.total), y1 };
         wl->ClearRenderTargetView(wr, cb, 1, &a);
         if (b.right > b.left) wl->ClearRenderTargetView(wr, cr, 1, &b);
-        char wt[64]; snprintf(wt, sizeof wt, "PREPARATION DES SHADERS %u/%u", done, ws.total);
+        char wt[64]; snprintf(wt, sizeof wt, p5_menu_french() ? "PREPARATION DES SHADERS %u/%u" : "PREPARING SHADERS %u/%u", done, ws.total);
         const int wn = text(0, x0, y0 - 10 * K, K, wt, W, H);
         fill(wl, wr, cw, wn, s_r);
     }
@@ -97,7 +97,7 @@ static void hud(const rsx_overlay_frame* f)
     if (GetTickCount64() - shown < 12000) {
         const int K = f->height >= 1000 ? 3 : 2;
         const float cw[4] = { 1, 1, 1, 1 };
-        const int n = text(0, 6 * K, (int)f->height - 14 * K, K, p5_menu_french() ? "F1 : REGLAGES" : "F1: SETTINGS", (int)f->width, (int)f->height);
+        const int n = text(0, 6 * K, (int)f->height - 14 * K, K, p5_menu_french() ? "F1 OU M : REGLAGES" : "F1 OR M: SETTINGS", (int)f->width, (int)f->height);
         D3D12_CPU_DESCRIPTOR_HANDLE rh; rh.ptr = (SIZE_T)f->target;
         fill((ID3D12GraphicsCommandList*)f->list, rh, cw, n, s_r);
     }
@@ -127,7 +127,7 @@ static void hud(const rsx_overlay_frame* f)
     fill(l, rt, white, n, s_r);
     if (pipes) {
         const unsigned left = asked > built ? asked - built : 0;
-        snprintf(t, sizeof t, left ? "PIPELINES %u/%u (%u en cours)" : "PIPELINES %u/%u OK", built, asked, left);
+        snprintf(t, sizeof t, left ? p5_menu_french() ? "PIPELINES %u/%u (%u en cours)" : "PIPELINES %u/%u (%u to go)" : "PIPELINES %u/%u OK", built, asked, left);
         n = text(0, x, y, k, t, w, h); y += lh;
         fill(l, rt, left ? mid : good, n, s_r);
         n = 0;
