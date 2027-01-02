@@ -1,9 +1,5 @@
 <h1 align="center">Persona 5 Recomp</h1>
 
-<p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Persona 5 cover art" width="230" />
-</p>
-
 <p align="center"><b>Persona 5 (PS3) as a native Windows game, no emulator.</b></p>
 
 <p align="center"><a href="README.md">Français</a> · <b>English</b></p>
@@ -25,6 +21,8 @@
 The game's PS3 code is converted to C++, then compiled for Windows. Graphics go through Direct3D 12.
 
 The game is not included: you need your own European disc (`BLES02247`). Other versions are not supported.
+
+**Like the game? Buy [Persona 5 Royal](https://personalegrimoireducoeur.fr/jeux/persona-5-royal-fr/)**, the complete official version ([Steam](https://store.steampowered.com/app/1687950/Persona_5_Royal/)). Its files do not work with this project. Unofficial fan project: see the [legal notice](docs/LEGAL.md).
 
 ## Install
 
@@ -73,6 +71,8 @@ The game runs at 60 FPS, at the PS3's speed. If your PC cannot hold 60 FPS the g
 | Main menu | 85 to 92 FPS | 94 to 110 FPS |
 | First palace | 90 FPS | not tested |
 | Tokyo (Yongen-Jaya) | 54 to 89 FPS | 84 to 107 FPS |
+
+Other PCs, and how to measure and share yours: [FPS by PC](docs/FPS.md).
 
 ## Controls
 
@@ -134,4 +134,4 @@ Not supported yet, and not tested. The build is a Windows program: running it th
 - [chenetulipe](https://github.com/chenetulipe): Windows build and installer
 - [ps3recomp-ce](https://github.com/dysasm/ps3recomp-ce): recompilation toolkit, MIT licence, Copyright (c) 2026 Ned Heller / sp00nznet and the ps3recomp-ce Contributors
 
-Full credits are in the [French README](README.md#crédits-et-licence), which is the reference. The code in this repository is under the [MIT licence](LICENSE). Persona 5 and its cover art belong to ATLUS and SEGA. This project is not affiliated with either.
+Full credits are in the [French README](README.md#crédits-et-licence), which is the reference. The code in this repository is under the [MIT licence](LICENSE). Persona 5 belongs to ATLUS and SEGA. This project is not affiliated with either: see the [legal notice](docs/LEGAL.md).

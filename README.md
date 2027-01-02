@@ -1,9 +1,5 @@
 <h1 align="center">Persona 5 Recomp</h1>
 
-<p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Jaquette de Persona 5" width="230" />
-</p>
-
 <p align="center"><b>Persona 5 (PS3) en jeu Windows natif, sans émulateur.</b></p>
 
 <p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
@@ -24,6 +20,8 @@
 Le code PS3 du jeu est converti en C++, puis compilé pour Windows. Le rendu passe par Direct3D 12.
 
 Le jeu n'est pas fourni : il vous faut votre propre disque européen (`BLES02247`). Les autres versions ne sont pas prises en charge.
+
+**Le jeu vous plaît ? Achetez [Persona 5 Royal](https://personalegrimoireducoeur.fr/jeux/persona-5-royal-fr/)**, la version complète et officielle, en français. Ses fichiers ne marchent pas avec ce projet. Projet de fans non officiel : voir les [mentions légales](docs/LEGAL.md#français).
 
 ## Installation
 
@@ -72,6 +70,8 @@ Le jeu tourne à 60 FPS, à la vitesse de la PS3. Si votre PC ne tient pas 60 FP
 | Menu principal | 85 à 92 FPS | 94 à 110 FPS |
 | Palais du début | 90 FPS | pas testé |
 | Tokyo (Yongen-Jaya) | 54 à 89 FPS | 84 à 107 FPS |
+
+Les autres PC, et comment mesurer et partager vos FPS : [FPS selon le PC](docs/FPS.md#français).
 
 La suite est dans [Avancement](docs/AVANCEMENT.md).
 
@@ -130,4 +130,4 @@ Le code du port est dans `port/`, les corrections du toolkit dans `patches/`.
 - [SDL](https://github.com/libsdl-org/SDL) et [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) : manettes, licence zlib
 - [Persona2-PSP-Recomp](https://github.com/Saumayd/Persona2-PSP-Recomp) : inspiration pour la présentation
 
-Le code de ce dépôt est sous [licence MIT](LICENSE). Persona 5 et sa jaquette appartiennent à ATLUS et SEGA. Ce projet n'est lié ni à l'un ni à l'autre.
+Le code de ce dépôt est sous [licence MIT](LICENSE). Persona 5 appartient à ATLUS et SEGA. Ce projet n'est lié ni à l'un ni à l'autre : voir les [mentions légales](docs/LEGAL.md#français).
