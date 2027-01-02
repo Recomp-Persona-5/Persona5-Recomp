@@ -2,54 +2,102 @@
 
 **English** · [Français](#français)
 
-Persona 5 Recomp is an unofficial, free fan project. It is not made, approved or supported by ATLUS, SEGA or Sony. Persona, Persona 5 and Persona 5 Royal, their characters, music and images belong to their owners.
+*Last updated: 2 January 2027*
 
-## What this project contains
+## 1. Unofficial project
 
-- Code written for this project, and a modified copy of ps3recomp-ce. Both are under the MIT licence.
-- No game file, no code generated from the game, no key and no firmware. An automatic check looks for game files before each release.
+Persona 5 Recomp is a free fan project. It is not made, sponsored, approved or supported by ATLUS, SEGA or Sony Interactive Entertainment. Product names are used only to say what the software works with.
 
-## What you must do
+## 2. Who owns what
 
-- Use only your own copy of the PS3 game. Do not ask for or share ISOs, keys or other game files here: such messages are removed.
-- Do not share the game you compiled: it contains ATLUS's work. Share the link to this project instead.
-- Check your country's law. The rules on copying a disc you own, and on its protection, are not the same everywhere.
+- Persona, Persona 5 and Persona 5 Royal, with their characters, music, images and logos, belong to ATLUS and SEGA. PlayStation belongs to Sony Interactive Entertainment.
+- The cover art on the home page belongs to ATLUS and SEGA. It is there to identify the game and is not under this project's licence.
+- The code written for this project, and the modified ps3recomp-ce toolkit, are under the [MIT licence](../LICENSE). That licence gives no right over the game.
 
-## Support the creators: buy Persona 5 Royal
+## 3. What is never distributed here
 
-Persona 5 Royal is the complete, official version, on PC, PlayStation, Xbox and Switch. If you like this game, buy it: [Steam](https://store.steampowered.com/app/1687950/Persona_5_Royal/), or [every store and today's prices](https://personalegrimoireducoeur.fr/jeux/persona-5-royal-fr/) (fan site, in French).
+No game file, no compiled game, no code generated from the game, no key, no firmware. An automatic check looks for game files on every change and before every release.
 
-Royal is a different game: its files do not work with this project, and buying it does not replace the PS3 disc.
+## 4. What is asked of you
 
-## Rights holders
+- Use only a copy of the PS3 game that you own.
+- Do not ask for, post or link to ISOs, keys or any other game file. Such messages are removed.
+- Do not share the game you compiled: it contains the work of ATLUS. Share the link to this project instead.
+- Check the law where you live. The rules on copying a disc you own, and on its protection, differ from country to country. You are responsible for how you use this software.
 
-If something here is a problem for you, open an [issue](https://github.com/Recomp-Persona-5/Persona5-Recomp/issues/new). We will answer and remove what has to be removed.
+## 5. Buy the official games
 
-This page explains the project's rules. It is not legal advice.
+| Game | Platform | Official store |
+|---|---|---|
+| Persona 5 Royal | PC | [Steam](https://store.steampowered.com/app/1687950/Persona_5_Royal/) |
+| Persona 5 Royal | PS4, PS5 | PlayStation Store: [US](https://store.playstation.com/en-us/concept/10002771), [UK](https://store.playstation.com/en-gb/concept/10002771) |
+| Persona 5 Royal | Xbox, PC | [Xbox](https://www.xbox.com/en-US/games/store/p/9NZDHXL9SJJ8) |
+| Persona 5 Royal | Nintendo Switch | [Nintendo](https://www.nintendo.com/us/store/products/persona-5-royal-switch/) |
+| Persona 5 | PS4 | PlayStation Store: [US](https://store.playstation.com/en-us/product/UP2611-CUSA05877_00-P5PS4ULTIMATE001), [UK](https://store.playstation.com/en-gb/product/EP4062-CUSA06638_00-PERSONA512345678) |
 
-## Français
+Checked on 2 January 2027. These versions do not work with this project, and buying them does not replace the PS3 disc.
 
-Persona 5 Recomp est un projet de fans, gratuit et non officiel. Il n'est ni fait, ni approuvé, ni soutenu par ATLUS, SEGA ou Sony. Persona, Persona 5 et Persona 5 Royal, leurs personnages, musiques et images appartiennent à leurs propriétaires.
+## 6. Privacy
 
-### Ce que contient le projet
+The game and the FPS report send nothing to this project. The installer downloads its tools from their publishers.
 
-- Du code écrit pour ce projet, et une copie modifiée de ps3recomp-ce. Les deux sont sous licence MIT.
-- Aucun fichier du jeu, aucun code généré à partir du jeu, aucune clé, aucun firmware. Un contrôle automatique cherche les fichiers du jeu avant chaque version.
+## 7. Rights holders
 
-### Ce que vous devez faire
+If something here is a problem for you, open an [issue](https://github.com/Recomp-Persona-5/Persona5-Recomp/issues/new) and name the content concerned. Requests are handled first, and content is removed when it has to be.
 
-- Utilisez seulement votre propre exemplaire du jeu PS3. Ne demandez et ne partagez ici ni ISO, ni clé, ni autre fichier du jeu : ces messages sont retirés.
+## 8. No warranty
+
+The software is provided as is, under the terms of the MIT licence. This page sets out the project's rules. It is not legal advice.
+
+---
+
+# Français
+
+*Dernière mise à jour : 2 janvier 2027*
+
+## 1. Projet non officiel
+
+Persona 5 Recomp est un projet de fans gratuit. Il n'est ni réalisé, ni sponsorisé, ni approuvé, ni soutenu par ATLUS, SEGA ou Sony Interactive Entertainment. Les noms de produits servent seulement à dire avec quoi le logiciel fonctionne.
+
+## 2. À qui appartient quoi
+
+- Persona, Persona 5 et Persona 5 Royal, avec leurs personnages, musiques, images et logos, appartiennent à ATLUS et SEGA. PlayStation appartient à Sony Interactive Entertainment.
+- La jaquette de la page d'accueil appartient à ATLUS et SEGA. Elle sert à identifier le jeu et n'est pas couverte par la licence du projet.
+- Le code écrit pour ce projet, et le toolkit ps3recomp-ce modifié, sont sous [licence MIT](../LICENSE). Cette licence ne donne aucun droit sur le jeu.
+
+## 3. Ce qui n'est jamais distribué ici
+
+Aucun fichier du jeu, aucun jeu compilé, aucun code généré à partir du jeu, aucune clé, aucun firmware. Un contrôle automatique cherche les fichiers du jeu à chaque changement et avant chaque version.
+
+## 4. Ce qui vous est demandé
+
+- Utilisez seulement un exemplaire du jeu PS3 qui vous appartient.
+- Ne demandez, ne publiez et ne mettez en lien ni ISO, ni clé, ni autre fichier du jeu. Ces messages sont retirés.
 - Ne partagez pas le jeu que vous avez compilé : il contient le travail d'ATLUS. Partagez plutôt le lien de ce projet.
-- Vérifiez la loi de votre pays. Les règles sur la copie d'un disque que vous possédez, et sur sa protection, changent d'un pays à l'autre.
+- Vérifiez la loi de votre pays. Les règles sur la copie d'un disque que vous possédez, et sur sa protection, changent d'un pays à l'autre. Vous êtes responsable de votre usage du logiciel.
 
-### Soutenir les créateurs : acheter Persona 5 Royal
+## 5. Acheter les jeux officiels
 
-Persona 5 Royal est la version complète et officielle, sur PC, PlayStation, Xbox et Switch, avec des textes en français. Si ce jeu vous plaît, achetez-le : [toutes les boutiques et les prix du jour](https://personalegrimoireducoeur.fr/jeux/persona-5-royal-fr/) (site de fans), ou [Steam](https://store.steampowered.com/app/1687950/Persona_5_Royal/).
+Persona 5 Royal existe en français : [prix du jour et boutiques sur Le Grimoire du Cœur](https://personalegrimoireducoeur.fr/jeux/persona-5-royal-fr/), un site de fans tenu par chenetulipe, membre de ce projet.
 
-Royal est un autre jeu : ses fichiers ne marchent pas avec ce projet, et l'acheter ne remplace pas le disque PS3.
+| Jeu | Support | Boutique officielle |
+|---|---|---|
+| Persona 5 Royal | PC | [Steam](https://store.steampowered.com/app/1687950/Persona_5_Royal/) |
+| Persona 5 Royal | PS4, PS5 | [PlayStation Store](https://store.playstation.com/fr-fr/concept/10002771) |
+| Persona 5 Royal | Xbox, PC | [Xbox](https://www.xbox.com/fr-FR/games/store/p/9NZDHXL9SJJ8) |
+| Persona 5 Royal | Nintendo Switch | [Nintendo](https://www.nintendo.com/fr-fr/Jeux/Jeux-a-telecharger-sur-Nintendo-Switch/Persona-5-Royal-2232781.html) |
+| Persona 5 | PS4 | [PlayStation Store](https://store.playstation.com/fr-fr/product/EP4062-CUSA06638_00-PERSONA512345678) |
 
-### Ayants droit
+Vérifié le 2 janvier 2027. Ces versions ne marchent pas avec ce projet, et les acheter ne remplace pas le disque PS3.
 
-Si quelque chose vous pose problème ici, ouvrez une [issue](https://github.com/Recomp-Persona-5/Persona5-Recomp/issues/new). Nous répondrons et retirerons ce qui doit l'être.
+## 6. Vie privée
 
-Cette page explique les règles du projet. Ce n'est pas un conseil juridique.
+Le jeu et le rapport de FPS n'envoient rien à ce projet. L'installateur télécharge ses outils chez leurs éditeurs.
+
+## 7. Ayants droit
+
+Si quelque chose vous pose problème ici, ouvrez une [issue](https://github.com/Recomp-Persona-5/Persona5-Recomp/issues/new) en indiquant le contenu concerné. Ces demandes passent en premier, et le contenu est retiré quand il doit l'être.
+
+## 8. Aucune garantie
+
+Le logiciel est fourni tel quel, selon les termes de la licence MIT. Cette page fixe les règles du projet. Ce n'est pas un conseil juridique.

@@ -1,53 +1,74 @@
 <h1 align="center">Persona 5 Recomp</h1>
 
-<p align="center"><b>Persona 5 (PS3) en jeu Windows natif, sans émulateur.</b></p>
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/en/b/b0/Persona_5_cover_art.jpg" alt="Persona 5 cover art" width="230" />
+  <br /><sub>Cover art © ATLUS / SEGA</sub>
+</p>
 
-<p align="center"><b>Français</b> · <a href="README.en.md">English</a></p>
+<p align="center"><b>Persona 5 (PS3) as a native Windows game, no emulator.</b></p>
+
+<p align="center"><b>English</b> · <a href="README.fr.md">Français</a></p>
 
 <p align="center">
-  <a href="#installation">Installation</a> ·
-  <a href="#où-en-est-le-jeu">Où en est le jeu</a> ·
-  <a href="#touches">Touches</a> ·
-  <a href="#réglages">Réglages</a> ·
-  <a href="#sauvegardes">Sauvegardes</a> ·
-  <a href="#ça-ne-marche-pas">Ça ne marche pas</a>
+  <a href="#buy-the-official-games">Buy the games</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#where-the-game-stands">Status</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#settings">Settings</a> ·
+  <a href="#saves">Saves</a> ·
+  <a href="#linux-and-steam-deck">Linux and Steam Deck</a> ·
+  <a href="#something-is-wrong">Something is wrong</a>
 </p>
 
 <p align="center">
-  <a href="https://recomplauncher.com/game/persona5-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Disponible sur RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+  <a href="https://recomplauncher.com/game/persona5-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 </p>
 
-Le code PS3 du jeu est converti en C++, puis compilé pour Windows. Le rendu passe par Direct3D 12.
+The game's PS3 code is converted to C++, then compiled for Windows. Graphics go through Direct3D 12.
 
-Le jeu n'est pas fourni : il vous faut votre propre disque européen (`BLES02247`). Les autres versions ne sont pas prises en charge.
+The game is not included: you need your own European disc (`BLES02247`). Other versions are not supported.
 
-**Le jeu vous plaît ? Achetez [Persona 5 Royal](https://personalegrimoireducoeur.fr/jeux/persona-5-royal-fr/)**, la version complète et officielle, en français. Ses fichiers ne marchent pas avec ce projet. Projet de fans non officiel : voir les [mentions légales](docs/LEGAL.md#français).
+This is an unofficial fan project, not affiliated with ATLUS, SEGA or Sony: see the [legal notice](docs/LEGAL.md).
 
-## Installation
+## Buy the official games
 
-Il vous faut :
+If you like Persona 5, support its creators:
 
-- Windows 10 ou 11 en 64 bits, avec un processeur AVX2 et une carte graphique Direct3D 12
-- 40 Go libres, en plus de l'ISO
-- l'ISO **déchiffrée** de votre disque
+| Game | Platform | Official store |
+|---|---|---|
+| Persona 5 Royal | PC | [Steam](https://store.steampowered.com/app/1687950/Persona_5_Royal/) |
+| Persona 5 Royal | PS4, PS5 | PlayStation Store: [US](https://store.playstation.com/en-us/concept/10002771), [UK](https://store.playstation.com/en-gb/concept/10002771) |
+| Persona 5 Royal | Xbox, PC | [Xbox](https://www.xbox.com/en-US/games/store/p/9NZDHXL9SJJ8) |
+| Persona 5 Royal | Nintendo Switch | [Nintendo](https://www.nintendo.com/us/store/products/persona-5-royal-switch/) |
+| Persona 5 | PS4 | PlayStation Store: [US](https://store.playstation.com/en-us/product/UP2611-CUSA05877_00-P5PS4ULTIMATE001), [UK](https://store.playstation.com/en-gb/product/EP4062-CUSA06638_00-PERSONA512345678) |
 
-1. Téléchargez `Persona5Recomp-...-Windows-x64.zip` dans les [versions](https://github.com/Recomp-Persona-5/Persona5-Recomp/releases).
-2. Décompressez-le dans un dossier au chemin court, par exemple `D:\P5`.
-3. Ouvrez `Persona5Recomp-Launcher.exe`, cliquez sur **Installer** et choisissez votre ISO.
-4. Une fois l'installation finie, cliquez sur **Jouer**.
+Checked on 2 January 2027. These versions do not work with this project, which only reads the PS3 disc.
 
-Le jeu se trouve aussi sur [RecompLauncher](https://recomplauncher.com/game/persona5-recomp), qui le télécharge et le tient à jour.
+## Install
 
-Le programme n'est pas signé : Windows peut demander de confirmer, avec « Informations complémentaires » puis « Exécuter quand même ».
+You need:
 
-Le jeu est compilé sur votre PC, à partir de votre disque : comptez de 15 minutes à plus d'une heure. Les outils (environ 1 Go) sont téléchargés tout seuls. Rien n'est installé dans Windows, tout reste dans le dossier `travail`. Après une mise à jour, recommencez l'étape 3 avec le même ISO, sinon l'ancien jeu reste en place. En cas de coupure, recommencez l'étape 3 : l'installation reprend.
+- Windows 10 or 11, 64-bit, with an AVX2 processor and a Direct3D 12 graphics card
+- 40 GB of free space, on top of the ISO
+- a **decrypted** ISO of your disc
 
-Au premier lancement, le jeu installe ses données (4,7 Go) : l'écran peut rester noir quelques minutes.
+1. Download `Persona5Recomp-...-Windows-x64.zip` from the [releases](https://github.com/Recomp-Persona-5/Persona5-Recomp/releases).
+2. Unzip it into a folder with a short path, such as `D:\P5`.
+3. Open `Persona5Recomp-Launcher.exe`, click **Install** and choose your ISO.
+4. When it is done, click **Play**.
+
+The game is also on [RecompLauncher](https://recomplauncher.com/game/persona5-recomp), which downloads it and keeps it up to date.
+
+The program is not signed, so Windows may ask you to confirm: "More info", then "Run anyway".
+
+The game is compiled on your PC from your own disc: allow 15 minutes to over an hour. The tools (about 1 GB) are downloaded for you. Nothing is installed into Windows, everything stays in the `travail` folder. After an update, do step 3 again with the same ISO, otherwise the old game stays in place. If it gets interrupted, do step 3 again: it resumes.
+
+On first launch the game installs its data (4.7 GB): the screen can stay black for a few minutes.
 
 <details>
-<summary>Sans le lanceur, depuis le dépôt</summary>
+<summary>Without the launcher, from the repository</summary>
 
-Il faut aussi [Git](https://git-scm.com/download/win).
+You also need [Git](https://git-scm.com/download/win).
 
 ```powershell
 git clone https://github.com/Recomp-Persona-5/Persona5-Recomp
@@ -55,79 +76,85 @@ cd Persona5-Recomp
 powershell -ExecutionPolicy Bypass -File installer.ps1 -Iso "D:\Persona 5.iso"
 ```
 
-Pour jouer, ouvrez `travail\jeu\LANCER.bat`.
+To play, open `travail\jeu\LANCER.bat`.
 
 </details>
 
-## Où en est le jeu
+## Where the game stands
 
-L'intro, les menus et le début du jeu tournent. Personne ne l'a encore fini : attendez-vous à des bugs, et gardez plusieurs sauvegardes.
+The intro, the menus and the beginning of the game work. Nobody has finished it yet: expect bugs, and keep several saves.
 
-Le jeu tourne à 60 FPS, à la vitesse de la PS3. Si votre PC ne tient pas 60 FPS, le jeu ralentit : choisissez alors 30 dans le menu F1, puis relancez le jeu. Le tableau donne les FPS sans limite, pour voir la marge.
+The game runs at 60 FPS, at the PS3's speed. If your PC cannot hold 60 FPS the game slows down: choose 30 in the F1 menu, then restart. The table shows the frame rate without a limit.
 
-| Scène | Ryzen 5 5500, RX 7600 | Ryzen 7 9700X, RTX 5060 Ti |
+| Scene | Ryzen 5 5500, RX 7600 | Ryzen 7 9700X, RTX 5060 Ti |
 |---|---|---|
-| Menu principal | 85 à 92 FPS | 94 à 110 FPS |
-| Palais du début | 90 FPS | pas testé |
-| Tokyo (Yongen-Jaya) | 54 à 89 FPS | 84 à 107 FPS |
+| Main menu | 85 to 92 FPS | 94 to 110 FPS |
+| First palace | 90 FPS | not tested |
+| Tokyo (Yongen-Jaya) | 54 to 89 FPS | 84 to 107 FPS |
 
-Les autres PC, et comment mesurer et partager vos FPS : [FPS selon le PC](docs/FPS.md#français).
+Other PCs, and how to measure and share yours: [FPS by PC](docs/FPS.md).
 
-La suite est dans [Avancement](docs/AVANCEMENT.md).
+## Controls
 
-## Touches
-
-| Manette PS3 | Clavier |
+| PS3 pad | Keyboard |
 |---|---|
-| Croix, rond, carré, triangle | Z, X, A, S |
-| Croix directionnelle et stick gauche | flèches |
-| Stick droit (caméra) | I, J, K, L |
+| Cross, circle, square, triangle | Z, X, A, S |
+| D-pad and left stick | arrow keys |
+| Right stick (camera) | I, J, K, L |
 | L1, R1 | Q, W |
 | L2, R2 | 1, 2 |
-| Start, Select | Entrée, Tab |
+| Start, Select | Enter, Tab |
 
-| Touche | Effet |
+| Key | Effect |
 |---|---|
-| F1 ou M, ou L3 + R3 à la manette | menu des réglages |
-| F3 | affiche ou cache les FPS |
-| F11 | plein écran ou fenêtre |
-| Échap deux fois de suite | ferme le jeu, sans sauvegarder |
+| F1 or M, or L3 + R3 on a pad | settings menu |
+| F3 | shows or hides the FPS counter |
+| F11 | full screen or window |
+| Escape twice in a row | closes the game, without saving |
 
-Le jeu lit les manettes Xbox, PlayStation et Switch, et la plupart des autres, en USB ou en Bluetooth. Le clavier marche toujours à côté. Fermez DS4Windows s'il tourne : il n'est plus nécessaire.
+The game reads Xbox, PlayStation and Switch pads, and most others, over USB or Bluetooth. The keyboard always works beside them. Close DS4Windows if it is running: it is no longer needed.
 
-Une manette inconnue reçoit une disposition courante, qui peut être fausse. Dans ce cas, ajoutez sa ligne à `travail\jeu\gamecontrollerdb.txt`, ou ouvrez une issue avec le nom de la manette, affiché en bas du menu F1.
+An unknown pad is given a common layout, which may be wrong. If so, add its line to `travail\jeu\gamecontrollerdb.txt`, or open an issue with the pad's name, shown at the bottom of the F1 menu.
 
-## Réglages
+## Settings
 
-Appuyez sur **F1** (ou **M**, si F1 règle le son sur votre portable) pendant le jeu : résolution jusqu'à la 4K, plein écran, 30 ou 60 FPS, synchro verticale, lissage des contours, volume, vibrations, compteur de FPS, logos au démarrage. Les choix sont gardés dans `travail\jeu\REGLAGES.txt`. Seuls les FPS et les logos attendent le prochain lancement. Relancer l'installateur ne touche pas à vos réglages.
+Press **F1** while playing (or **M**, if F1 is a volume key on your laptop). The choices are kept in `travail\jeu\REGLAGES.txt`, one per line. Only the frame rate and the logos wait for the next start.
 
-Les autres variables, pour les développeurs, sont dans [Déboguer](docs/DEBOGUER.md).
+| Line | Effect |
+|---|---|
+| `RSX_DISPLAY=windowed` | `windowed`, or `borderless` for full screen |
+| `RSX_SCALE=1` | resolution: `1` is 720p, `1.5` is 1080p, `2` is 1440p, `3` is 4K |
+| `P5_FPS=60` | `60`, or `30` as on PS3; the game speed is the same |
+| `RSX_VSYNC=1` | v-sync: `1` or `0` |
+| `RSX_AA=0` | edge smoothing: `0` or `fxaa` |
+| `P5_VOLUME=100` | volume, from `0` to `100` |
+| `P5_VIBRATION=1` | pad rumble: `1` or `0` |
+| `P5_OVERLAY=1` | FPS counter: `1` or `0` |
+| `P5_AUTOBOOT=1` | `1` goes straight to the menu, `0` shows the logos and the intro |
 
-## Sauvegardes
+Running the installer again keeps your settings.
 
-Elles sont dans `travail\jeu\hdd0\home\00000001\savedata`. Copiez ce dossier avant de changer de version.
+## Saves
 
-## Ça ne marche pas
+They are in `travail\jeu\hdd0\home\00000001\savedata`. Copy that folder before changing version.
 
-- **L'ISO est refusée :** elle est sans doute encore chiffrée. Il faut la déchiffrer avec la clé de votre disque.
-- **L'installation s'arrête :** relancez-la, elle reprend.
-- **Le jeu plante :** ouvrez une [issue](https://github.com/Recomp-Persona-5/Persona5-Recomp/issues) avec votre carte graphique, l'endroit du plantage et les fichiers du dossier `travail\jeu\logs`. N'envoyez aucun fichier du jeu.
+## Linux and Steam Deck
 
-## Participer
+Not supported yet, and not tested. The build is a Windows program: running it through Proton may work, but nobody has tried it.
 
-- [Reprendre le projet de A à Z](docs/REPRISE.md)
-- [Reconstruire le projet à la main](docs/RECONSTRUIRE.md), sous Windows ou Linux
-- [Déboguer, outils et pièges connus](docs/DEBOGUER.md)
+## Something is wrong
 
-Le code du port est dans `port/`, les corrections du toolkit dans `patches/`.
+- **The ISO is refused:** it is probably still encrypted. It has to be decrypted with your disc's key.
+- **The installer stops:** run it again, it resumes.
+- **The game crashes:** open an [issue](https://github.com/Recomp-Persona-5/Persona5-Recomp/issues) with your graphics card, where it crashed and the files from `travail\jeu\logs`. English is fine. Do not send any game file.
 
-## Crédits et licence
+## Credits and licence
 
-- [Gappy05](https://github.com/Gappy05) : porteur du projet
-- [chenetulipe](https://github.com/chenetulipe) : compilation Windows et installateur
-- Claude (Anthropic) : code et corrections
-- [ps3recomp-ce](https://github.com/dysasm/ps3recomp-ce) : toolkit de recompilation, licence MIT, Copyright (c) 2026 Ned Heller / sp00nznet and the ps3recomp-ce Contributors
-- [SDL](https://github.com/libsdl-org/SDL) et [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) : manettes, licence zlib
-- [Persona2-PSP-Recomp](https://github.com/Saumayd/Persona2-PSP-Recomp) : inspiration pour la présentation
+- [Gappy05](https://github.com/Gappy05): project lead
+- [chenetulipe](https://github.com/chenetulipe): Windows build and installer
+- Claude (Anthropic): code and fixes
+- [ps3recomp-ce](https://github.com/dysasm/ps3recomp-ce): recompilation toolkit, MIT licence, Copyright (c) 2026 Ned Heller / sp00nznet and the ps3recomp-ce Contributors
+- [SDL](https://github.com/libsdl-org/SDL) and [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB): controllers, zlib licence
+- [Persona2-PSP-Recomp](https://github.com/Saumayd/Persona2-PSP-Recomp): inspiration for this page
 
-Le code de ce dépôt est sous [licence MIT](LICENSE). Persona 5 appartient à ATLUS et SEGA. Ce projet n'est lié ni à l'un ni à l'autre : voir les [mentions légales](docs/LEGAL.md#français).
+The code in this repository is under the [MIT licence](LICENSE). Persona 5, its cover art and its characters belong to ATLUS and SEGA. This project is not affiliated with either: see the [legal notice](docs/LEGAL.md).

@@ -14,7 +14,7 @@ import tempfile
 import zipfile
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GARDES = ("installer.ps1", "patches/", "recomplauncher.json", "README.md", "README.en.md", "LICENSE", "port/", "outils/", "lanceur/",
+GARDES = ("installer.ps1", "patches/", "recomplauncher.json", "README.md", "README.fr.md", "LICENSE", "port/", "outils/", "lanceur/",
           "docs/")
 INUTILES_TOOLKIT = ("docs/", "tests/", "templates/", "packaging/", ".github/")
 

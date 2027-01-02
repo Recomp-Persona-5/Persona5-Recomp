@@ -1,16 +1,16 @@
-name: FPS sur mon PC / FPS on my PC
-description: Partager les FPS mesurés sur votre PC / Share the FPS measured on your PC
-title: "FPS : "
+name: FPS on my PC / FPS sur mon PC
+description: Share the FPS measured on your PC / Partager les FPS mesurés sur votre PC
+title: "FPS: "
 body:
   - type: textarea
     id: rapport
     attributes:
-      label: Rapport / Report
+      label: Report / Rapport
       description: Collez ici le contenu de rapport_fps.txt (RAPPORT_FPS.bat le crée). / Paste rapport_fps.txt here (RAPPORT_FPS.bat makes it).
     validations:
       required: true
   - type: textarea
     id: remarques
     attributes:
-      label: Remarques / Notes
+      label: Notes / Remarques
       description: Ralentissements, défauts d'image, portable sur batterie… / Slowdowns, graphical glitches, laptop on battery…
