@@ -51,9 +51,10 @@ exit /b 0
 set "PLANTE="
 echo Essai %1 : %~2
 set "P5_CRASH_FILE=%~dp0logs\crash%1.txt"
-Persona5Recomp.exe "input\EBOOT.elf" "%~dp0Game" > "logs\run%1.log" 2>&1
+.\Persona5Recomp.exe "input\EBOOT.elf" "%~dp0Game" > "logs\run%1.log" 2>&1
 set "CODE=%ERRORLEVEL%"
 >> "logs\run%1.log" echo [bat] code de sortie %CODE%
+for %%V in (version-*.txt) do >> "logs\run%1.log" echo [bat] %%~nV
 if %CODE% LSS 0 set "PLANTE=1"
 if defined PLANTE echo    plantage, code %CODE%
 exit /b 0

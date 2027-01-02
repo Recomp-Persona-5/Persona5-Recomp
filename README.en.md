@@ -43,7 +43,7 @@ The game is also on [RecompLauncher](https://recomplauncher.com/game/persona5-re
 
 The program is not signed, so Windows may ask you to confirm: "More info", then "Run anyway".
 
-The game is compiled on your PC from your own disc: allow 15 minutes to over an hour. The tools (about 1 GB) are downloaded for you. Nothing is installed into Windows, everything stays in the `travail` folder. If it gets interrupted, do step 3 again: it resumes.
+The game is compiled on your PC from your own disc: allow 15 minutes to over an hour. The tools (about 1 GB) are downloaded for you. Nothing is installed into Windows, everything stays in the `travail` folder. After an update, do step 3 again with the same ISO, otherwise the old game stays in place. If it gets interrupted, do step 3 again: it resumes.
 
 On first launch the game installs its data (4.7 GB): the screen can stay black for a few minutes.
 
@@ -87,7 +87,7 @@ The game runs at 60 FPS, at the PS3's speed. If your PC cannot hold 60 FPS the g
 
 | Key | Effect |
 |---|---|
-| F1, or L3 + R3 on a pad | settings menu |
+| F1 or M, or L3 + R3 on a pad | settings menu |
 | F3 | shows or hides the FPS counter |
 | F11 | full screen or window |
 | Escape twice in a row | closes the game, without saving |
@@ -98,7 +98,7 @@ An unknown pad is given a common layout, which may be wrong. If so, add its line
 
 ## Settings
 
-Press **F1** while playing. The choices are kept in `travail\jeu\REGLAGES.txt`, one per line. Only the frame rate and the logos wait for the next start.
+Press **F1** while playing (or **M**, if F1 is a volume key on your laptop). The choices are kept in `travail\jeu\REGLAGES.txt`, one per line. Only the frame rate and the logos wait for the next start.
 
 | Line | Effect |
 |---|---|

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refuse les fichiers du jeu, le code généré et les binaires parmi les fichiers suivis par git."""
+import json
 import os
 import subprocess
 import sys
@@ -40,7 +41,14 @@ def main():
         if raison:
             print(f"{f} : {raison}")
             erreurs += 1
-    print(f"{erreurs} fichier(s) refusé(s)" if erreurs else "Dépôt propre")
+    # Sans ce nom, RecompLauncher garderait le jeu compilé par la version précédente.
+    with open(os.path.join(racine, "lanceur", "VERSION.txt"), encoding="utf-8") as h:
+        temoin = "version-%s.txt" % h.read().strip()
+    with open(os.path.join(racine, "recomplauncher.json"), encoding="utf-8") as h:
+        if "{data}/jeu/" + temoin not in json.load(h)["prepare"]["done"]:
+            print(f"recomplauncher.json : {temoin} manque dans prepare.done")
+            erreurs += 1
+    print(f"{erreurs} problème(s)" if erreurs else "Dépôt propre")
     return 1 if erreurs else 0
 
 

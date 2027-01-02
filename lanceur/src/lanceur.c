@@ -31,6 +31,23 @@ static wchar_t* in_game(const wchar_t* name)
     _snwprintf(p[i], LONG_PATH - 1, L"%ls\\%ls", g_game, name);
     return p[i];
 }
+/* The game in place was built by this version: installer.ps1 leaves version-<lanceur/VERSION.txt>.txt beside it. After
+ * an update the old exe is still there and would be played without anything of the new one. */
+static int up_to_date(void)
+{
+    char v[64] = "";
+    wchar_t p[LONG_PATH], name[96];
+    _snwprintf(p, LONG_PATH - 1, L"%ls\\lanceur\\VERSION.txt", g_here);
+    p[LONG_PATH - 1] = 0;
+    FILE* f = _wfopen(p, L"rb");
+    if (!f) return 1;
+    if (!fgets(v, sizeof v, f)) v[0] = 0;
+    fclose(f);
+    v[strcspn(v, "\r\n")] = 0;
+    _snwprintf(name, 95, L"version-%hs.txt", v);
+    name[95] = 0;
+    return !*v || exists(in_game(name));
+}
 static int installed(void) { return exists(in_game(L"Persona5Recomp.exe")) && exists(in_game(L"LANCER.bat")); }
 
 /* ---- settings: NAME=value lines of REGLAGES.txt, everything else in the file is kept ---- */
@@ -143,6 +160,8 @@ static void refresh(void)
         busy && g_child_is_game ? T(L"Le jeu est lancé.", L"The game is running.") :
         busy ? T(L"Installation en cours dans l'autre fenêtre. Compter 15 minutes à plus d'une heure.",
                  L"Installing, see the other window. Allow 15 minutes to over an hour.") :
+        ok && !up_to_date() ? T(L"Nouvelle version : cliquez sur Installer avec le même ISO pour en profiter. Vos sauvegardes sont gardées.",
+                                L"New version: click Install with the same ISO to get it. Your saves are kept.") :
         ok ? T(L"Prêt à jouer.", L"Ready to play.") :
         T(L"Choisissez l'ISO déchiffré de votre disque européen (BLES02247).",
           L"Choose the decrypted ISO of your European disc (BLES02247).");

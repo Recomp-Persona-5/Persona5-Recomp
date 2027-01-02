@@ -42,7 +42,7 @@ Le jeu se trouve aussi sur [RecompLauncher](https://recomplauncher.com/game/pers
 
 Le programme n'est pas signé : Windows peut demander de confirmer, avec « Informations complémentaires » puis « Exécuter quand même ».
 
-Le jeu est compilé sur votre PC, à partir de votre disque : comptez de 15 minutes à plus d'une heure. Les outils (environ 1 Go) sont téléchargés tout seuls. Rien n'est installé dans Windows, tout reste dans le dossier `travail`. En cas de coupure, recommencez l'étape 3 : l'installation reprend.
+Le jeu est compilé sur votre PC, à partir de votre disque : comptez de 15 minutes à plus d'une heure. Les outils (environ 1 Go) sont téléchargés tout seuls. Rien n'est installé dans Windows, tout reste dans le dossier `travail`. Après une mise à jour, recommencez l'étape 3 avec le même ISO, sinon l'ancien jeu reste en place. En cas de coupure, recommencez l'étape 3 : l'installation reprend.
 
 Au premier lancement, le jeu installe ses données (4,7 Go) : l'écran peut rester noir quelques minutes.
 
@@ -88,7 +88,7 @@ La suite est dans [Avancement](docs/AVANCEMENT.md).
 
 | Touche | Effet |
 |---|---|
-| F1, ou L3 + R3 à la manette | menu des réglages |
+| F1 ou M, ou L3 + R3 à la manette | menu des réglages |
 | F3 | affiche ou cache les FPS |
 | F11 | plein écran ou fenêtre |
 | Échap deux fois de suite | ferme le jeu, sans sauvegarder |
@@ -99,7 +99,7 @@ Une manette inconnue reçoit une disposition courante, qui peut être fausse. Da
 
 ## Réglages
 
-Appuyez sur **F1** pendant le jeu : résolution jusqu'à la 4K, plein écran, 30 ou 60 FPS, synchro verticale, lissage des contours, volume, vibrations, compteur de FPS, logos au démarrage. Les choix sont gardés dans `travail\jeu\REGLAGES.txt`. Seuls les FPS et les logos attendent le prochain lancement. Relancer l'installateur ne touche pas à vos réglages.
+Appuyez sur **F1** (ou **M**, si F1 règle le son sur votre portable) pendant le jeu : résolution jusqu'à la 4K, plein écran, 30 ou 60 FPS, synchro verticale, lissage des contours, volume, vibrations, compteur de FPS, logos au démarrage. Les choix sont gardés dans `travail\jeu\REGLAGES.txt`. Seuls les FPS et les logos attendent le prochain lancement. Relancer l'installateur ne touche pas à vos réglages.
 
 Les autres variables, pour les développeurs, sont dans [Déboguer](docs/DEBOGUER.md).
 

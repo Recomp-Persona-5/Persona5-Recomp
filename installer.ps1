@@ -236,5 +236,9 @@ try {
 if (-not $prets) { Write-Host 'Shaders non préparés : ils le seront pendant le jeu. / Shaders not prepared: they will be while playing.' -ForegroundColor Yellow }
 Pop-Location
 
+# Le lanceur et RecompLauncher savent par ce fichier que le jeu compilé est bien celui de cette version.
+Remove-Item "$Jeu\version-*.txt"
+Set-Content "$Jeu\version-$((Get-Content "$PSScriptRoot\lanceur\VERSION.txt" -TotalCount 1).Trim()).txt" (Get-Date -Format s)
+
 Write-Host "`nTerminé / done: $Jeu\LANCER.bat" -ForegroundColor Green
 if ($Pause) { Read-Host 'Entrée pour fermer / Enter to close' | Out-Null }

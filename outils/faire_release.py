@@ -25,6 +25,10 @@ def git(*a, dossier=RACINE):
 
 def main():
     version, sortie = sys.argv[1], os.path.abspath(sys.argv[2])
+    with open(os.path.join(RACINE, "lanceur", "VERSION.txt"), encoding="utf-8") as f:
+        prevue = "v" + f.read().strip()
+    if version.startswith("v") and version != prevue:
+        sys.exit(f"{version} demandée, mais lanceur/VERSION.txt dit {prevue}")
     os.makedirs(sortie, exist_ok=True)
     nom = f"Persona5Recomp-{version}-Windows-x64"
     with open(os.path.join(RACINE, "installer.ps1"), encoding="utf-8-sig") as f:
